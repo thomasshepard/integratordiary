@@ -3,17 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Integrator Diary</title>
-<style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;background:#faf8f3;color:#222;text-align:center;padding:24px;box-sizing:border-box}
-h1{font-size:2.2rem;margin:0 0 12px}
-p{font-size:1.1rem;margin:0;color:#555}
-</style>
+<title>Integrator Diary: notes from running small businesses in Cookeville</title>
+<meta name="description" content="A local business owner in Cookeville, Tennessee writes down what he tests and builds, what he fixes in his own businesses, and what it costs.">
+<meta property="og:title" content="Integrator Diary: notes from running small businesses in Cookeville">
+<meta property="og:description" content="A local business owner in Cookeville, Tennessee writes down what he tests and builds, what he fixes in his own businesses, and what it costs.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<main>
-<h1>Integrator Diary</h1>
-<p>Coming soon.</p>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">Integrator Diary</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Posts</a>
+      <a href="/builds/">Builds</a>
+      <a href="/ai-check/">AI check</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <p class="intro">I run a few small businesses in Cookeville. This is where I write down what I test, what I fix, and what it costs. Take whatever's useful.</p>
+    <div class="filters" role="group" aria-label="Filter posts" hidden>
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="Checks" aria-pressed="false">Checks</button>
+      <button type="button" data-f="Builds" aria-pressed="false">Builds</button>
+      <button type="button" data-f="Notes" aria-pressed="false">Notes</button>
+    </div>
+    <div class="lead-post" data-cat="Notes">
+      <div class="meta"><span class="cat">Notes</span><time datetime="2026-12-04">Dec 4, 2026</time></div>
+      <h2><a href="/posts/starting-the-diary/">Why I'm keeping this diary</a></h2>
+      <p>I run rentals, a lawn care business and a small staffing company here in Cookeville, and I've spent the last couple of years building my own tools to run them. This is where I'll write down what I try, what it costs, and what breaks.</p>
+      <a class="read" href="/posts/starting-the-diary/">Read it</a>
+    </div>
+    <ul class="post-list" id="list">
+      <!-- Older posts go here, newest first. One per post:
+      <li data-cat="Checks">
+        <div class="meta"><span class="cat">Checks</span><time datetime="2026-12-11">Dec 11, 2026</time></div>
+        <h3><a href="/posts/short-name/">Post title</a></h3>
+        <p>One line on what's in it.</p>
+      </li>
+      -->
+    </ul>
+    <p id="none" hidden>No posts here yet.</p>
+    <p class="fine">New posts most weeks.</p>
+    <div class="aside">
+      <b>What I've built so far</b>
+      <p>The apps and AI helpers I run my businesses on, with a map of how each one works.</p>
+      <a href="/builds/">See the builds</a>
+    </div>
+    <div class="aside">
+      <b>What could AI do in your business?</b>
+      <p>Answer 8 quick questions and get a short report on where to start. Coming soon.</p>
+      <a href="/ai-check/">About the AI check</a>
+    </div>
+    <script src="/assets/site.js"></script>
+  </section>
 </main>
+<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a></div></footer>
 </body>
 </html>
