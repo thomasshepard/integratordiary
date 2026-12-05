@@ -139,12 +139,35 @@ function describe(a: Record<string, unknown>): string {
   ].join("\n");
 }
 
+// Backup model for when the main one is busy (429) or down (5xx). Only used on OpenRouter unless AI_MODEL_FALLBACK is set.
+export const DEFAULT_FALLBACK_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free";
+function fallbackModel(env: Env): string {
+  const m = env.AI_MODEL_FALLBACK ?? (env.AI_API_URL ? "" : DEFAULT_FALLBACK_MODEL);
+  return m === "off" || m === env.AI_MODEL ? "" : m;
+}
+
 async function askAI(env: Env, f: Fetch, answers: Record<string, unknown>) {
-  const r = await f(env.AI_API_URL || "https://openrouter.ai/api/v1/chat/completions", {
+  let r = await callAI(env, f, env.AI_MODEL as string, answers);
+  const backup = fallbackModel(env);
+  if ((r.status === 429 || r.status >= 500) && backup) {
+    console.warn(`AI call failed: ${r.status}, trying ${backup}`);
+    r = await callAI(env, f, backup, answers);
+  }
+  if (!r.ok) throw new Error(`AI call failed: ${r.status}`);
+  const data = await r.json();
+  const text: string = data?.choices?.[0]?.message?.content ?? "";
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new Error("AI reply had no JSON");
+  return normalize(JSON.parse(text.slice(start, end + 1)));
+}
+
+function callAI(env: Env, f: Fetch, model: string, answers: Record<string, unknown>) {
+  return f(env.AI_API_URL || "https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.AI_API_KEY}` },
     body: JSON.stringify({
-      model: env.AI_MODEL,
+      model,
       temperature: 0.4,
       max_tokens: 1800,
       // Free thinking models spend the whole budget thinking unless this is off (OpenRouter setting).
@@ -155,21 +178,18 @@ async function askAI(env: Env, f: Fetch, answers: Record<string, unknown>) {
       ],
     }),
   });
-  if (!r.ok) throw new Error(`AI call failed: ${r.status}`);
-  const data = await r.json();
-  const text: string = data?.choices?.[0]?.message?.content ?? "";
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start < 0 || end <= start) throw new Error("AI reply had no JSON");
-  return normalize(JSON.parse(text.slice(start, end + 1)));
 }
 
 // ---- Email. Sending (report copies, form alerts) and the list are separate, so each can be any service.
+// The diary's own Resend key wins, so other projects' RESEND_API_KEY can stay as it is.
+function resendKey(env: Env): string {
+  return env.DIARY_RESEND_API_KEY || env.RESEND_API_KEY || "";
+}
 async function sendEmail(env: Env, f: Fetch, to: string, subject: string, text: string): Promise<boolean> {
-  if (env.EMAIL_SEND_PROVIDER === "resend" && env.RESEND_API_KEY && env.EMAIL_FROM) {
+  if (env.EMAIL_SEND_PROVIDER === "resend" && resendKey(env) && env.EMAIL_FROM) {
     const r = await f("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.RESEND_API_KEY}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey(env)}` },
       body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], subject, text }),
     });
     return r.ok;
@@ -178,7 +198,7 @@ async function sendEmail(env: Env, f: Fetch, to: string, subject: string, text: 
 }
 
 // ---- Alerts to the site owner: one email per AI check, free check request and signup, through Resend.
-// Needs RESEND_API_KEY and NOTIFY_TO (both function secrets, never in the repo). Missing either: no email, no error.
+// Needs DIARY_RESEND_API_KEY (or RESEND_API_KEY) and NOTIFY_TO (both function secrets, never in the repo). Missing either: no email, no error.
 // From defaults to onboarding@resend.dev, which Resend lets send to the account's own address with no domain set up.
 export function escapeHtml(v: string): string {
   return v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
@@ -196,7 +216,8 @@ export function alertBodies(title: string, fields: Field[]): { text: string; htm
   return { text, html };
 }
 export async function notify(env: Env, f: Fetch, subject: string, fields: Field[]): Promise<boolean> {
-  if (!env.RESEND_API_KEY || !env.NOTIFY_TO) return false;
+  const key = resendKey(env);
+  if (!key || !env.NOTIFY_TO) return false;
   const to = env.NOTIFY_TO.split(",").map((x) => x.trim()).filter(Boolean);
   if (!to.length) return false;
   const title = oneLine(subject).slice(0, 150);
@@ -204,7 +225,7 @@ export async function notify(env: Env, f: Fetch, subject: string, fields: Field[
   try {
     const r = await f("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.RESEND_API_KEY}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({ from: env.NOTIFY_FROM || "Integrator Diary <onboarding@resend.dev>", to, subject: title, text, html }),
       signal: AbortSignal.timeout(8000),
     });
