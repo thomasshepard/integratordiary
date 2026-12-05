@@ -22,6 +22,7 @@ Nothing here is switched on yet. Every outside service is optional, so you can p
 | --- | --- | --- |
 | `AI_API_KEY`, `AI_MODEL` | The AI that writes reports. Any OpenAI-style chat service. | Yes, for the AI check |
 | `AI_API_URL` | Defaults to OpenRouter. | No |
+| `AI_REASONING` | `off` turns off the model's thinking step on OpenRouter. Free thinking models need it, or they spend the whole reply thinking and send no report. | Only for thinking models |
 | `DAILY_CAP` | Reports per day before the "busy" message. Default 30. | No |
 | `ASK_DAILY_CAP` | Form sends per day. Default 50. | No |
 | `ALLOWED_ORIGIN` | Defaults to `https://integratordiary.com`. | No |

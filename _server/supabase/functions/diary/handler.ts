@@ -146,6 +146,8 @@ async function askAI(env: Env, f: Fetch, answers: Record<string, unknown>) {
       model: env.AI_MODEL,
       temperature: 0.4,
       max_tokens: 1800,
+      // Free thinking models spend the whole budget thinking unless this is off (OpenRouter setting).
+      ...(env.AI_REASONING === "off" ? { reasoning: { enabled: false } } : {}),
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: describe(answers) },
