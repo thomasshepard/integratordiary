@@ -5,6 +5,7 @@ GitHub Pages skips folders that start with `_`, so nothing in here goes on the s
 The site is plain files, so it can't call an AI or send email by itself. This one small function does both jobs:
 
 - `POST .../diary/ai-check` takes the 8 answers, asks an AI for the report, and sends it back. If the visitor gave an email, it sends them a copy, and adds them to the list only if they ticked the box.
+- `POST .../diary/subscribe` takes an email from the signup boxes and saves it to `diary_subscribers` in your own database. No email is sent.
 - `POST .../diary/ask` takes the free check form, saves it in a table, and emails you.
 
 Nothing here is switched on yet. Every outside service is optional, so you can plug one in later without changing the site.
@@ -12,9 +13,10 @@ Nothing here is switched on yet. Every outside service is optional, so you can p
 ## Setup (about 20 minutes, on your Supabase account)
 
 1. Run `supabase/migrations/20261205000000_diary.sql` in the SQL editor. It makes the daily counter and the table for form requests. Only the function can read them.
+   Then run `supabase/migrations/20261205010000_diary_subscribers.sql` for the email list table.
 2. Deploy: `supabase functions deploy diary --no-verify-jwt` from this `_server` folder. The site calls it without a login, so JWT checks stay off. The daily cap and the hidden spam field do the guarding.
 3. Set the secrets below with `supabase secrets set NAME=value`.
-4. Put the function address in `assets/config.js` as `functionUrl`, like `https://YOUR-PROJECT.supabase.co/functions/v1/diary`. The AI check and the ask form turn on.
+4. Put the function address in `assets/config.js` as `functionUrl`, like `https://YOUR-PROJECT.supabase.co/functions/v1/diary`. The AI check, the ask form and the signup boxes turn on.
 
 ## Settings
 
@@ -25,6 +27,8 @@ Nothing here is switched on yet. Every outside service is optional, so you can p
 | `AI_REASONING` | `off` turns off the model's thinking step on OpenRouter. Free thinking models need it, or they spend the whole reply thinking and send no report. | Only for thinking models |
 | `DAILY_CAP` | Reports per day before the "busy" message. Default 30. | No |
 | `ASK_DAILY_CAP` | Form sends per day. Default 50. | No |
+| `SUBSCRIBE_DAILY_CAP` | Signups per day, all visitors together. Default 200. | No |
+| `SUBSCRIBE_PER_VISITOR` | Signups per visitor per day. Default 5. The visitor is a one-way hash of the IP address and the day, so no IP is stored. | No |
 | `ALLOWED_ORIGIN` | Defaults to `https://integratordiary.com`. | No |
 | `OWNER_EMAIL` | Where free check requests get emailed. | No (requests are saved in `diary_asks` either way) |
 | `EMAIL_SEND_PROVIDER` = `resend`, `RESEND_API_KEY`, `EMAIL_FROM` | Sends report copies and form alerts. | No |
@@ -40,3 +44,19 @@ Each report is one AI call of about 1,500 to 2,500 words in and out. Price it on
 ## Testing
 
 `handler.ts` has no Supabase or Deno parts, so it can be tested with fake services. With `?demo=1` on the AI check page, the site shows a sample report without calling anything.
+
+## The email list
+
+Signups land in `diary_subscribers`: email (lowercase, one row per address), `created_at`, `source` (the page they signed up on, or `/ai-check/` from the AI check box) and `confirmed`. Nothing sets `confirmed` yet, because no confirm email goes out. When you move the list to an email service, import it there with double opt-in on, so the service sends the confirm email.
+
+To export the list, run this in the SQL editor and use Export, then CSV on the results:
+
+```sql
+select email, source, created_at, confirmed
+from public.diary_subscribers
+order by created_at;
+```
+
+To remove someone who asks: `delete from public.diary_subscribers where email = 'their@address.com';`
+
+The per-visitor signup counts live in `diary_usage` with kinds starting `subscribe-ip:`. They're only needed for the day they're made, so you can clear old ones any time: `delete from public.diary_usage where kind like 'subscribe-ip:%' and day < current_date;`
