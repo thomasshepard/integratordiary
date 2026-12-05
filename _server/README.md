@@ -1,0 +1,41 @@
+# Server function (not published)
+
+GitHub Pages skips folders that start with `_`, so nothing in here goes on the site.
+
+The site is plain files, so it can't call an AI or send email by itself. This one small function does both jobs:
+
+- `POST .../diary/ai-check` takes the 8 answers, asks an AI for the report, and sends it back. If the visitor gave an email, it sends them a copy, and adds them to the list only if they ticked the box.
+- `POST .../diary/ask` takes the free check form, saves it in a table, and emails you.
+
+Nothing here is switched on yet. Every outside service is optional, so you can plug one in later without changing the site.
+
+## Setup (about 20 minutes, on your Supabase account)
+
+1. Run `supabase/migrations/20261205000000_diary.sql` in the SQL editor. It makes the daily counter and the table for form requests. Only the function can read them.
+2. Deploy: `supabase functions deploy diary --no-verify-jwt` from this `_server` folder. The site calls it without a login, so JWT checks stay off. The daily cap and the hidden spam field do the guarding.
+3. Set the secrets below with `supabase secrets set NAME=value`.
+4. Put the function address in `assets/config.js` as `functionUrl`, like `https://YOUR-PROJECT.supabase.co/functions/v1/diary`. The AI check and the ask form turn on.
+
+## Settings
+
+| Name | What it does | Needed? |
+| --- | --- | --- |
+| `AI_API_KEY`, `AI_MODEL` | The AI that writes reports. Any OpenAI-style chat service. | Yes, for the AI check |
+| `AI_API_URL` | Defaults to OpenRouter. | No |
+| `DAILY_CAP` | Reports per day before the "busy" message. Default 30. | No |
+| `ASK_DAILY_CAP` | Form sends per day. Default 50. | No |
+| `ALLOWED_ORIGIN` | Defaults to `https://integratordiary.com`. | No |
+| `OWNER_EMAIL` | Where free check requests get emailed. | No (requests are saved in `diary_asks` either way) |
+| `EMAIL_SEND_PROVIDER` = `resend`, `RESEND_API_KEY`, `EMAIL_FROM` | Sends report copies and form alerts. | No |
+| `LIST_PROVIDER` = `buttondown` or `mailerlite`, plus its API key (`BUTTONDOWN_API_KEY` or `MAILERLITE_API_KEY`, `MAILERLITE_GROUP_ID`) | Adds AI check visitors who ticked the box. They're added unconfirmed so the service sends its own confirm email. Check that double opt-in is on in the service. | No |
+| `MAILING_ADDRESS` | Goes at the bottom of every email. A PO box works. | Yes, before any email goes out |
+
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase on its own.
+
+## Cost
+
+Each report is one AI call of about 1,500 to 2,500 words in and out. Price it on the model you pick before launch. `DAILY_CAP` keeps a bad day from running up the bill.
+
+## Testing
+
+`handler.ts` has no Supabase or Deno parts, so it can be tested with fake services. With `?demo=1` on the AI check page, the site shows a sample report without calling anything.

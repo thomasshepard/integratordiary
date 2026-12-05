@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI check: what could AI do in your business? | Integrator Diary</title>
-<meta name="description" content="A short set of questions about your business, then a plain report on where AI could help. Coming soon.">
+<meta name="description" content="Answer 8 quick questions about how your week goes and get a plain report on where AI could help your business first. About 3 minutes.">
+<link rel="canonical" href="https://integratordiary.com/ai-check/">
 <meta property="og:title" content="AI check: what could AI do in your business? | Integrator Diary">
-<meta property="og:description" content="A short set of questions about your business, then a plain report on where AI could help. Coming soon.">
+<meta property="og:description" content="Answer 8 quick questions about how your week goes and get a plain report on where AI could help your business first. About 3 minutes.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://integratordiary.com/ai-check/">
+<meta property="og:site_name" content="Integrator Diary">
+<meta property="og:image" content="https://integratordiary.com/images/share-default.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -28,29 +33,115 @@
 <main class="wrap">
   <section>
     <h1>What could AI do in your business?</h1>
-    <p class="intro">Answer 8 quick questions about how your week goes, and you'll get a plain report with where to start. About 3 minutes.</p>
-    <div class="soon"><b>Coming soon</b><p>I'm still building this one. Check back soon.</p></div>
-    <h2>What it will ask</h2>
-    <ol>
-      <li>What kind of business do you run?</li>
-      <li>How many people work in it?</li>
-      <li>Where does most of your week go?</li>
-      <li>What do you run things on now?</li>
-      <li>What's one job you'd hand off tomorrow if you could?</li>
-      <li>Have you used any AI tools yet?</li>
-      <li>How do you feel about new tech?</li>
-      <li>What would you spend a month on a tool that saves you real time?</li>
-    </ol>
-    <h2>What you'll get</h2>
-    <ul>
-      <li><b>Where you stand:</b> a few plain sentences on how ready your business is.</li>
-      <li><b>Start here:</b> 3 picks, each with what it would do, about how long it takes to set up, and rough cost.</li>
-      <li><b>Skip for now:</b> things that sound good but aren't worth it yet for a business your size.</li>
-      <li><b>This week:</b> one thing to do in under an hour.</li>
-    </ul>
-    <p class="fine">Your answers will go to an AI to write the report. Nothing will be saved.</p>
+    <p class="intro">Answer 8 quick questions about how your week goes. You'll get a plain report with where to start. About 3 minutes.</p>
+    <p class="notice" id="demo-note" hidden><b>Sample mode</b> Nothing you type here is sent anywhere. You'll see a sample report for a made-up lawn care business.</p>
+    <div class="soon" id="check-off"><b>Coming soon</b><p>I'm still building this one. Here's what it will ask, and what you'll get back.</p>
+      <ol>
+        <li>What kind of business do you run?</li>
+        <li>How many people work in it?</li>
+        <li>Where does most of your week go?</li>
+        <li>What do you run things on now?</li>
+        <li>What's one job you'd hand off tomorrow if you could?</li>
+        <li>Have you used any AI tools yet?</li>
+        <li>How do you feel about new tech?</li>
+        <li>What would you spend a month on a tool that saves you real time?</li>
+      </ol>
+      <p>You'll get where you stand, 3 picks to start with, a prompt to paste for the first one, what to skip for now, and one thing to do this week.</p>
+    </div>
+    <form class="form" id="check-form" hidden>
+      <div>
+        <label class="q" for="q-business">1. What kind of business do you run?</label>
+        <input type="text" id="q-business" name="business" required maxlength="80" placeholder="Like lawn care or HVAC">
+      </div>
+      <fieldset>
+        <legend>2. How many people work in it?</legend>
+        <div class="opts">
+          <label><input type="radio" name="size" value="1" required> Just me</label>
+          <label><input type="radio" name="size" value="2-5"> 2 to 5</label>
+          <label><input type="radio" name="size" value="6-20"> 6 to 20</label>
+          <label><input type="radio" name="size" value="20+"> More than 20</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Where does most of your week go?</legend>
+        <p class="hint">Pick up to 3.</p>
+        <div class="opts">
+          <label><input type="checkbox" name="week" value="calls"> Calls and texts</label>
+          <label><input type="checkbox" name="week" value="quotes"> Quotes and estimates</label>
+          <label><input type="checkbox" name="week" value="scheduling"> Scheduling</label>
+          <label><input type="checkbox" name="week" value="invoicing"> Invoicing and chasing payments</label>
+          <label><input type="checkbox" name="week" value="bookkeeping"> Bookkeeping</label>
+          <label><input type="checkbox" name="week" value="marketing"> Marketing and posts</label>
+          <label><input type="checkbox" name="week" value="hiring"> Hiring and training</label>
+          <label><input type="checkbox" name="week" value="paperwork"> Paperwork</label>
+          <label><input type="checkbox" name="week" value="followup"> Following up with customers</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>4. What do you run things on now?</legend>
+        <p class="hint">Pick all that fit.</p>
+        <div class="opts">
+          <label><input type="checkbox" name="tools" value="paper"> Paper or a notebook</label>
+          <label><input type="checkbox" name="tools" value="phone"> Phone and texts</label>
+          <label><input type="checkbox" name="tools" value="email"> Email</label>
+          <label><input type="checkbox" name="tools" value="spreadsheets"> Spreadsheets</label>
+          <label><input type="checkbox" name="tools" value="bookkeeping-software"> Bookkeeping software</label>
+          <label><input type="checkbox" name="tools" value="job-software"> Job software</label>
+          <label><input type="checkbox" name="tools" value="other"> Something else</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="q" for="q-handoff">5. What's one job you'd hand off tomorrow if you could?</label>
+        <input type="text" id="q-handoff" name="handoff" required maxlength="200">
+      </div>
+      <fieldset>
+        <legend>6. Have you used any AI tools yet?</legend>
+        <div class="opts">
+          <label><input type="radio" name="ai_use" value="never" required> Never</label>
+          <label><input type="radio" name="ai_use" value="tried"> Tried one or two</label>
+          <label><input type="radio" name="ai_use" value="weekly"> Use one most weeks</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>7. How do you feel about new tech?</legend>
+        <div class="opts">
+          <label><input type="radio" name="tech" value="rather-not" required> I'd rather not</label>
+          <label><input type="radio" name="tech" value="get-by"> I get by</label>
+          <label><input type="radio" name="tech" value="like-it"> I like trying things</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>8. What would you spend a month on a tool that saves you real time?</legend>
+        <div class="opts">
+          <label><input type="radio" name="budget" value="free" required> Free only</label>
+          <label><input type="radio" name="budget" value="under-50"> Under $50</label>
+          <label><input type="radio" name="budget" value="50-200"> $50 to $200</label>
+          <label><input type="radio" name="budget" value="more"> More if it pays for itself</label>
+        </div>
+      </fieldset>
+      <div class="copybox">
+        <label class="q" for="q-email">Email me a copy (optional)</label>
+        <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@example.com">
+        <label class="tick"><span><input type="checkbox" name="subscribe" value="yes"></span> <span>Also send me new Diary posts. One short email per post, unsubscribe anytime.</span></label>
+        <p class="fine">Leave it blank and nothing is kept. With an email, I send the report there and only add you to the list if you tick the box.</p>
+      </div>
+      <div class="trap" aria-hidden="true"><label for="q-website">Leave this empty</label><input type="text" id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="fine">Your answers go to an AI to write the report. They aren't saved. Don't put in anything private. <a href="/privacy/">Privacy</a></p>
+      <button type="submit">Get my report</button>
+      <p class="status" id="check-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="notice" id="check-busy" tabindex="-1" hidden>
+      <p>The AI check is busy today. Try again tomorrow, or <a href="/ask/">ask me directly</a>.</p>
+    </div>
+    <div class="notice" id="check-error" tabindex="-1" hidden>
+      <p>Something went wrong writing your report. Try again in a minute, or <a href="/ask/">ask me directly</a>.</p>
+    </div>
+    <div id="report" tabindex="-1" hidden></div>
   </section>
 </main>
-<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a></div></footer>
+<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a><!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></div></footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/ai-check.js"></script>
 </body>
 </html>

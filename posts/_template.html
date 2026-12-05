@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[Title] | Integrator Diary</title>
 <meta name="description" content="[One line on what's in it.]">
+<link rel="canonical" href="https://integratordiary.com/posts/[short-name]/">
 <meta property="og:title" content="[Title] | Integrator Diary">
 <meta property="og:description" content="[One line on what's in it.]">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://integratordiary.com/posts/[short-name]/">
+<meta property="og:site_name" content="Integrator Diary">
+<meta property="og:image" content="https://integratordiary.com/images/share-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Optional share picture for Facebook: change og:image above to /images/posts/[name].jpg (1200 by 630). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -29,16 +35,54 @@
   <section>
     <a class="back" href="/">← All posts</a>
     <article class="post">
-      <div class="meta"><span class="cat">[Checks, Builds or Notes]</span><time datetime="[YYYY-MM-DD]">[Mon D, YYYY]</time></div>
+      <!-- Categories: one or more of AI checks, Builds, Maps, Notes. One span per category. -->
+      <div class="meta"><span class="cat">[Builds]</span><span class="cat">[Maps]</span><time datetime="[YYYY-MM-DD]">[Mon D, YYYY]</time></div>
       <h1>[Title]</h1>
-      <p>[Paragraph]</p>
+      <p>[Opening hook]</p>
       <h2>[Optional heading]</h2>
       <p>[Paragraph]</p>
-      <div class="usethis"><b>Use this yourself</b><p>[One step a reader can do today.]</p></div>
-      <p class="askbox">Want me to check how fast your business answers new customers? It's free. <a href="/ask/">Ask for a check</a></p>
+      <!-- Optional process map. Alt text lists every step in order.
+      <figure class="map">
+        <a href="/images/maps/[name].png"><img src="/images/maps/[name].png" width="[w]" height="[h]" loading="lazy" alt="Process map, [what it shows]. Steps in order: 1. [step]. 2. [step]."></a>
+        <figcaption>[One line on what it shows.] Tap to open it full size. <a class="pdf" href="/images/maps/[name].pdf">Open the PDF</a></figcaption>
+      </figure>
+      -->
+      <!-- Take-home box. Optional. Keep one of: a prompt (pre), a checklist (ul), or a map (figure). -->
+      <aside class="takehome">
+        <h2>Take this with you</h2>
+        <p>[One line on what this is and how to use it.]</p>
+        <pre data-copy="prompt">[A prompt a reader can paste into ChatGPT, Claude or Gemini.]</pre>
+        <!-- or a checklist:
+        <ul class="checklist" data-copy="checklist">
+          <li>[Item]</li>
+        </ul>
+        -->
+      </aside>
+      <!-- data-related uses the same category keys as the home page: ai-checks builds maps notes -->
+      <div class="related" data-related="[builds maps]" hidden>
+        <b>More like this</b>
+        <ul></ul>
+      </div>
+      <p class="endbox"><a href="/ai-check/">Try the AI check</a> <a href="#signup">Get new posts by email</a> <a href="/ask/">Ask for a free check</a></p>
     </article>
+    <div class="signup" id="signup" data-signup>
+  <b>Get new posts by email</b>
+  <p>One short email when a new post goes up: the one useful thing, then a link to the post. Nothing else.</p>
+  <p class="signup-off fine">Email signup opens soon.</p>
+  <form hidden>
+    <div class="row">
+      <label class="sr" for="su-email">Your email</label>
+      <input type="email" id="su-email" required autocomplete="email" placeholder="you@example.com">
+      <button type="submit">Sign me up</button>
+    </div>
+    <p class="fine">You'll get an email to confirm first. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a></p>
+  </form>
+  <p class="signup-done" hidden>Almost done. Check your email and tap the confirm link.</p>
+</div>
   </section>
 </main>
-<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a></div></footer>
+<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a><!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></div></footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
