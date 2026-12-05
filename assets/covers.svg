@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Cover art for post cards, builds and the logo. Colors come from CSS variables set in style.css,
+     so each drawing follows light and dark mode. Use one like this:
+     <svg class="cover" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-notes"/></svg>
+     Drawings: cv-notes, cv-ai-checks, cv-builds, cv-maps, cv-tools. Logo: logo (viewBox 0 0 32 32). -->
+
+<symbol id="logo" viewBox="0 0 32 32">
+  <rect x="5" y="4" width="20" height="25" rx="3" style="fill:var(--logo-a,#2F5D46)"/>
+  <rect x="9" y="4" width="16" height="25" rx="2" style="fill:var(--logo-p,#FFFDF8)"/>
+  <path d="M12 12h9M12 16h9M12 20h6" style="stroke:var(--logo-a,#2F5D46);stroke-width:1.8;stroke-linecap:round;fill:none"/>
+  <path d="M26 1.5l1.3 3.2 3.2 1.3-3.2 1.3L26 10.5l-1.3-3.2-3.2-1.3 3.2-1.3z" style="fill:var(--logo-c,#E8A93B)"/>
+</symbol>
+
+<symbol id="cv-notes" viewBox="0 0 320 180">
+  <rect width="320" height="180" style="fill:var(--cv-bg,#F3D9C9)"/>
+  <circle cx="272" cy="26" r="62" style="fill:var(--cv-c,#E8A93B);opacity:.35"/>
+  <circle cx="30" cy="168" r="44" style="fill:var(--cv-b,#B9512A);opacity:.14"/>
+  <g transform="rotate(-5 160 92)">
+    <rect x="94" y="30" width="134" height="124" rx="8" style="fill:var(--cv-paper,#FFFDF8);stroke:var(--cv-ink,#2B2118);stroke-width:3"/>
+    <path d="M118 62h88M118 82h88M118 102h88M118 122h60" style="stroke:var(--cv-a,#2F5D46);stroke-width:3;stroke-linecap:round;opacity:.45;fill:none"/>
+    <path d="M122 60l8 8 14-16" style="stroke:var(--cv-b,#B9512A);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none"/>
+    <g style="fill:none;stroke:var(--cv-ink,#2B2118);stroke-width:3">
+      <circle cx="94" cy="48" r="6"/><circle cx="94" cy="72" r="6"/><circle cx="94" cy="96" r="6"/><circle cx="94" cy="120" r="6"/><circle cx="94" cy="144" r="6"/>
+    </g>
+  </g>
+  <g transform="rotate(38 236 118)">
+    <rect x="196" y="110" width="74" height="14" rx="2" style="fill:var(--cv-c,#E8A93B);stroke:var(--cv-ink,#2B2118);stroke-width:3"/>
+    <rect x="184" y="110" width="12" height="14" rx="3" style="fill:var(--cv-b,#B9512A);stroke:var(--cv-ink,#2B2118);stroke-width:3"/>
+    <path d="M270 110l16 7-16 7z" style="fill:var(--cv-paper,#FFFDF8);stroke:var(--cv-ink,#2B2118);stroke-width:3;stroke-linejoin:round"/>
+  </g>
+</symbol>
+
+<symbol id="cv-ai-checks" viewBox="0 0 320 180">
+  <rect width="320" height="180" style="fill:var(--cv-bg,#DCE6D3)"/>
+  <circle cx="160" cy="92" r="84" style="fill:var(--cv-a,#2F5D46);opacity:.14"/>
+  <rect x="108" y="30" width="104" height="132" rx="10" style="fill:var(--cv-paper,#FFFDF8);stroke:var(--cv-ink,#2B2118);stroke-width:3"/>
+  <rect x="138" y="20" width="44" height="18" rx="5" style="fill:var(--cv-a,#2F5D46);stroke:var(--cv-ink,#2B2118);stroke-width:3"/>
+  <g style="fill:none;stroke:var(--cv-ink,#2B2118);stroke-width:3">
+    <rect x="124" y="56" width="18" height="18" rx="3"/><rect x="124" y="86" width="18" height="18" rx="3"/><rect x="124" y="116" width="18" height="18" rx="3"/>
+  </g>
+  <path d="M127 64l5 5 11-12M127 94l5 5 11-12" style="fill:none;stroke:var(--cv-b,#B9512A);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+  <g style="fill:var(--cv-ink,#2B2118);opacity:.28">
+    <rect x="152" y="61" width="44" height="7" rx="3.5"/><rect x="152" y="91" width="36" height="7" rx="3.5"/><rect x="152" y="121" width="40" height="7" rx="3.5"/>
+  </g>
+  <path d="M244 34l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" style="fill:var(--cv-c,#E8A93B);stroke:var(--cv-ink,#2B2118);stroke-width:3;stroke-linejoin:round"/>
+  <path d="M78 122l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" style="fill:var(--cv-b,#B9512A)"/>
+</symbol>
+
+<symbol id="cv-builds" viewBox="0 0 320 180">
+  <rect width="320" height="180" style="fill:var(--cv-bg,#F6E3B9)"/>
+  <circle cx="40" cy="30" r="50" style="fill:var(--cv-b,#B9512A);opacity:.16"/>
+  <g style="stroke:var(--cv-ink,#2B2118);stroke-width:3">
+    <rect x="42" y="124" width="44" height="28" rx="3" style="fill:var(--cv-b,#B9512A)"/>
+    <rect x="88" y="124" width="44" height="28" rx="3" style="fill:var(--cv-a,#2F5D46)"/>
+    <rect x="64" y="94" width="44" height="28" rx="3" style="fill:var(--cv-c,#E8A93B)"/>
+  </g>
+  <rect x="144" y="20" width="76" height="140" rx="13" style="fill:var(--cv-ink,#2B2118)"/>
+  <rect x="151" y="31" width="62" height="114" rx="6" style="fill:var(--cv-paper,#FFFDF8)"/>
+  <rect x="158" y="40" width="48" height="18" rx="4" style="fill:var(--cv-a,#2F5D46)"/>
+  <rect x="158" y="64" width="22" height="22" rx="4" style="fill:var(--cv-c,#E8A93B)"/>
+  <rect x="184" y="64" width="22" height="22" rx="4" style="fill:var(--cv-b,#B9512A)"/>
+  <g style="fill:var(--cv-ink,#2B2118);opacity:.25"><rect x="158" y="94" width="48" height="6" rx="3"/><rect x="158" y="106" width="36" height="6" rx="3"/><rect x="158" y="118" width="42" height="6" rx="3"/></g>
+  <circle cx="262" cy="70" r="26" style="fill:none;stroke:var(--cv-a,#2F5D46);stroke-width:12;stroke-dasharray:9 7"/>
+  <circle cx="262" cy="70" r="18" style="fill:var(--cv-a,#2F5D46)"/>
+  <circle cx="262" cy="70" r="7" style="fill:var(--cv-bg,#F6E3B9)"/>
+  <circle cx="270" cy="134" r="12" style="fill:none;stroke:var(--cv-b,#B9512A);stroke-width:7;stroke-dasharray:5 4"/>
+</symbol>
+
+<symbol id="cv-maps" viewBox="0 0 320 180">
+  <rect width="320" height="180" style="fill:var(--cv-bg,#DDE5EA)"/>
+  <circle cx="290" cy="160" r="56" style="fill:var(--cv-c,#E8A93B);opacity:.3"/>
+  <path d="M84 52h38M182 52h28M250 72v30M230 122h-48M122 122H84" style="fill:none;stroke:var(--cv-ink,#2B2118);stroke-width:3;stroke-linecap:round"/>
+  <path d="M116 46l8 6-8 6M204 46l8 6-8 6M244 96l6 8 6-8M188 116l-8 6 8 6M90 116l-8 6 8 6" style="fill:none;stroke:var(--cv-ink,#2B2118);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+  <g style="stroke:var(--cv-ink,#2B2118);stroke-width:3">
+    <rect x="28" y="36" width="56" height="32" rx="16" style="fill:var(--cv-a,#2F5D46)"/>
+    <rect x="124" y="36" width="58" height="32" rx="6" style="fill:var(--cv-paper,#FFFDF8)"/>
+    <path d="M250 28l24 24-24 24-24-24z" style="fill:var(--cv-c,#E8A93B)"/>
+    <rect x="182" y="106" width="58" height="32" rx="6" style="fill:var(--cv-paper,#FFFDF8)"/>
+    <rect x="66" y="106" width="56" height="32" rx="16" style="fill:var(--cv-b,#B9512A)"/>
+  </g>
+  <g style="fill:var(--cv-ink,#2B2118);opacity:.3"><rect x="136" y="49" width="34" height="6" rx="3"/><rect x="194" y="119" width="34" height="6" rx="3"/></g>
+</symbol>
+
+<symbol id="cv-tools" viewBox="0 0 320 180">
+  <rect width="320" height="180" style="fill:var(--cv-bg,#F3D9C9)"/>
+  <circle cx="60" cy="40" r="56" style="fill:var(--cv-c,#E8A93B);opacity:.3"/>
+  <g style="stroke:var(--cv-ink,#2B2118);stroke-width:3;fill:var(--cv-c,#E8A93B)">
+    <ellipse cx="96" cy="140" rx="34" ry="10"/>
+    <path d="M62 140v-12c0 5.5 15 10 34 10s34-4.5 34-10v12" />
+    <ellipse cx="96" cy="126" rx="34" ry="10"/>
+    <path d="M62 126v-12c0 5.5 15 10 34 10s34-4.5 34-10v12" />
+    <ellipse cx="96" cy="112" rx="34" ry="10"/>
+  </g>
+  <g transform="rotate(-14 220 90)">
+    <path d="M168 54h86l34 36-34 36h-86z" style="fill:var(--cv-paper,#FFFDF8);stroke:var(--cv-ink,#2B2118);stroke-width:3;stroke-linejoin:round"/>
+    <circle cx="254" cy="90" r="8" style="fill:var(--cv-bg,#F3D9C9);stroke:var(--cv-ink,#2B2118);stroke-width:3"/>
+    <rect x="184" y="72" width="48" height="10" rx="5" style="fill:var(--cv-a,#2F5D46)"/>
+    <rect x="184" y="92" width="34" height="8" rx="4" style="fill:var(--cv-ink,#2B2118);opacity:.28"/>
+  </g>
+  <path d="M268 30l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" style="fill:var(--cv-b,#B9512A)"/>
+</symbol>
+</svg>
