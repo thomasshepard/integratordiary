@@ -4,7 +4,7 @@ window.DIARY = {
   // The server function that writes AI check reports and takes the ask form.
   // Example: "https://YOUR-PROJECT.supabase.co/functions/v1/diary"
   // Blank: the AI check shows "Coming soon" and the ask form stays hidden.
-  functionUrl: "",
+  functionUrl: "https://zhboqhhjijktsanxhwjv.supabase.co/functions/v1/diary",
 
   // The email service's own signup form address, with its confirm step.
   // Buttondown: "https://buttondown.com/api/emails/embed-subscribe/YOUR-NAME" (field "email")
