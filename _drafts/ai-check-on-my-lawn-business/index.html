@@ -13,31 +13,38 @@
 <meta property="og:site_name" content="Integrator Diary">
 <meta property="og:image" content="https://integratordiary.com/images/share-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<meta name="theme-color" content="#FAF5EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("diary-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/">Integrator Diary</a>
-    <nav aria-label="Main">
+    <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <nav class="main" aria-label="Main">
       <a href="/" aria-current="page">Posts</a>
+      <a class="nav-cta" href="/ai-check/">AI check</a>
       <a href="/builds/">Builds</a>
-      <a href="/ai-check/">AI check</a>
+      <a href="/tools/">Tools</a>
       <a href="/about/">About</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main id="main" class="wrap">
   <section>
     <!-- Launch post slot. When the post is ready: move this folder to posts/ai-check-on-my-lawn-business/, fill in the brackets,
          then add it to assets/posts.json, index.html (lead post or list) and sitemap.xml. -->
     <a class="back" href="/">← All posts</a>
+    <div class="post-hero"><svg class="cover cv-ai-checks" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-ai-checks"/></svg></div>
     <article class="post">
-      <div class="meta"><span class="cat">AI checks</span><time datetime="[YYYY-MM-DD]">[Mon D, YYYY]</time></div>
+      <div class="meta"><span class="cat">AI checks</span><time datetime="[YYYY-MM-DD]">[Mon D, YYYY]</time><span>· [N] min read</span></div>
       <h1>I ran the AI check on my own lawn business</h1>
+      <div class="short"><b>The short version</b><p>[One or two lines a reader can use even if they stop here.]</p></div>
       <p>Before I ask anyone to try this, I pointed it at my own lawn care company. Here's what it said, and where it was wrong.</p>
       <p>[Post body goes here. Drafted in the integrator-diary channel.]</p>
       <aside class="takehome">
@@ -52,14 +59,19 @@
       <p class="endbox"><a href="/ai-check/">Try the AI check</a> <a href="#signup">Get new posts by email</a> <a href="/ask/">Ask for a free check</a></p>
     </article>
     <div class="signup" id="signup" data-signup>
-  <b>Get new posts by email</b>
-  <p>One short email when a new post goes up: the one useful thing, then a link to the post. Nothing else.</p>
+  <b>Get the free take-home from each post</b>
+  <p>One short email when a new post goes up. Here's what's in it:</p>
+  <ul class="gets">
+    <li>The one useful thing from the post, usually a prompt or checklist you can copy</li>
+    <li>A link to the full write-up: what I tried, what it cost, and what broke</li>
+    <li>Nothing else. Unsubscribe anytime.</li>
+  </ul>
   <p class="signup-off fine">Email signup opens soon.</p>
   <form hidden>
     <div class="row">
       <label class="sr" for="su-email">Your email</label>
       <input type="email" id="su-email" required autocomplete="email" placeholder="you@example.com">
-      <button type="submit">Sign me up</button>
+      <button type="submit">Send me new posts</button>
     </div>
     <p class="fine">You'll get an email to confirm first. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a></p>
   </form>
@@ -67,7 +79,25 @@
 </div>
   </section>
 </main>
-<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a><!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></div></footer>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+      <p>Notes from running small businesses in Cookeville, Tennessee. What I tried, what it cost, and what broke.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Posts</a>
+      <a href="/ai-check/">Free AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools I pay for</a>
+      <a href="/about/">About</a>
+      <a href="/ask/">Ask for a free check</a>
+      <a href="/#signup">New posts by email</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="foot-fine">No cookies, no ads. Made in Cookeville, Tennessee.<!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></p>
+  </div>
+</footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
 </body>

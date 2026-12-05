@@ -13,30 +13,35 @@
 <meta property="og:site_name" content="Integrator Diary">
 <meta property="og:image" content="https://integratordiary.com/images/share-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<meta name="theme-color" content="#FAF5EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("diary-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/">Integrator Diary</a>
-    <nav aria-label="Main">
+    <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <nav class="main" aria-label="Main">
       <a href="/">Posts</a>
+      <a class="nav-cta" href="/ai-check/">AI check</a>
       <a href="/builds/">Builds</a>
-      <a href="/ai-check/">AI check</a>
+      <a href="/tools/">Tools</a>
       <a href="/about/">About</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main id="main" class="wrap">
   <section>
     <h1>Privacy</h1>
     <p class="intro">Short version: no cookies, no ads, nothing sold. Here's what each part of the site does with what you give it.</p>
     <h2>Reading the site</h2>
     <p>There are no cookies, ads or tracking pixels. I use a simple visitor counter that counts page visits and a few clicks, like "AI check finished" or "prompt copied." It uses no cookies and doesn't keep anything that says who you are.</p>
-    <p>The fonts load from Google Fonts, so Google sees that your browser asked for them.</p>
+    <p>The fonts are stored on this site, so loading a page doesn't send anything to Google or any other font service. If you pick light or dark mode with the button at the top, your phone remembers that choice. It stays on your phone and isn't sent anywhere.</p>
     <h2>The AI check</h2>
     <p>Your answers go to an AI service to write your report. They aren't kept. The site keeps a count of how many reports it wrote each day, and that's all.</p>
     <p>If you ask for a copy by email, your email address goes to the service that sends the email. It's only added to my email list if you tick the box for new posts. If you don't, it's used once to send the report.</p>
@@ -50,7 +55,25 @@
     <p class="fine">Last updated December 2026.</p>
   </section>
 </main>
-<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a><!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></div></footer>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+      <p>Notes from running small businesses in Cookeville, Tennessee. What I tried, what it cost, and what broke.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Posts</a>
+      <a href="/ai-check/">Free AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools I pay for</a>
+      <a href="/about/">About</a>
+      <a href="/ask/">Ask for a free check</a>
+      <a href="/#signup">New posts by email</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="foot-fine">No cookies, no ads. Made in Cookeville, Tennessee.<!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></p>
+  </div>
+</footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
 </body>

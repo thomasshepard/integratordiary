@@ -3,6 +3,28 @@
   var cfg = window.DIARY || {};
   var CATS = { "ai-checks": "AI checks", "builds": "Builds", "maps": "Maps", "notes": "Notes" };
 
+  // ---- Light and dark mode. Follows the phone until the visitor taps the button, then remembers it on this device.
+  var toggle = document.querySelector(".theme-toggle");
+  if (toggle) {
+    var root = document.documentElement;
+    var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    var theme = function () {
+      return root.getAttribute("data-theme") || (darkQuery && darkQuery.matches ? "dark" : "light");
+    };
+    var label = function () {
+      toggle.setAttribute("aria-label", theme() === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    };
+    toggle.hidden = false;
+    label();
+    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", label);
+    toggle.addEventListener("click", function () {
+      var next = theme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("diary-theme", next); } catch (e) {}
+      label();
+    });
+  }
+
   // ---- Visitor counts (GoatCounter, no cookies). Off until goatcounterUrl is set.
   if (cfg.goatcounterUrl) {
     var gc = document.createElement("script");
@@ -62,11 +84,12 @@
   function addCopy(node) {
     if (!navigator.clipboard || node.getAttribute("data-copy-ready")) return;
     node.setAttribute("data-copy-ready", "1");
-    var btn = el("button", { type: "button", "class": "copybtn" }, "Copy");
+    var what = node.getAttribute("data-copy") === "checklist" ? "Copy the checklist" : "Copy the prompt";
+    var btn = el("button", { type: "button", "class": "copybtn" }, what);
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(copyText(node)).then(function () {
         btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+        setTimeout(function () { btn.textContent = what; }, 2000);
         count(node.getAttribute("data-copy") === "prompt" ? "prompt-copied" : "checklist-copied");
       });
     });
@@ -77,7 +100,7 @@
   // ---- Category filters on the home page. A post can carry more than one category.
   var group = document.querySelector(".filters");
   if (group) {
-    var items = document.querySelectorAll(".lead-post, .post-list li");
+    var items = document.querySelectorAll(".lead-post, .post-list li, #list > li");
     var none = document.getElementById("none");
     var buttons = group.querySelectorAll("button");
     group.hidden = false;
@@ -135,7 +158,7 @@
       trap.setAttribute("aria-hidden", "true");
       trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
       form.appendChild(trap);
-      if (fine) fine.innerHTML = 'One short email when a new post goes up. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a>';
+      if (fine) fine.innerHTML = 'No spam. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a>';
       var status = document.createElement("p");
       status.className = "fine";
       status.setAttribute("role", "status");

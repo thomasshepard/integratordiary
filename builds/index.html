@@ -13,86 +13,177 @@
 <meta property="og:site_name" content="Integrator Diary">
 <meta property="og:image" content="https://integratordiary.com/images/share-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<meta name="theme-color" content="#FAF5EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("diary-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="/">Integrator Diary</a>
-    <nav aria-label="Main">
+    <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <nav class="main" aria-label="Main">
       <a href="/">Posts</a>
+      <a class="nav-cta" href="/ai-check/">AI check</a>
       <a href="/builds/" aria-current="page">Builds</a>
-      <a href="/ai-check/">AI check</a>
+      <a href="/tools/">Tools</a>
       <a href="/about/">About</a>
     </nav>
   </div>
 </header>
-<main class="wrap wide">
+<main id="main" class="wrap wide">
   <section>
-    <h1>What I've built</h1>
+    <div class="section-head">
+      <span class="kicker">Builds</span>
+      <h1>What I've built</h1>
+    </div>
     <p class="intro">I don't have an IT department. These are the tools I built to run my own businesses, mostly on nights and weekends. Each one has a map of the work it handles, so you can see the steps even if you never use the app.</p>
-    <p class="fine">The maps are simple examples of how the work flows. They don't show any real customers, tenants or numbers.</p>
-
-    <section class="build" id="shep-portal">
-      <h2>Shep Portal</h2>
-      <p>One app I built to run my rentals, my lawn business and the homestead, so I'm not paying for five different apps that don't talk to each other.</p>
-      <p>It tracks the properties and tenants, logs maintenance requests, keeps the books, reads and files scanned paperwork with AI, and keeps call notes. I mostly use it from my phone.</p>
-      <p>What I'd do differently: start smaller. I built pages I never open. Now I only add a page after I've done the job by hand a few times.</p>
-      <figure class="map">
+    <p class="fine">The maps are simple examples of how the work flows. They don't show any real customers, tenants or numbers. Tap a map to open it full size.</p>
+    <nav class="jump" aria-label="Jump to a build">
+      <a href="#shep-portal">Shep Portal</a>
+      <a href="#uchb-crm">House buying CRM</a>
+      <a href="#lawn-care">Lawn care app</a>
+      <a href="#ai-agents">AI helpers</a>
+      <a href="#lab-notebook">Lab notebook</a>
+    </nav>
+    <!-- PLACEHOLDERS: each build has a "What it cost" and "What it saves" box. Put in your real numbers (rough is fine, like
+         "About 40 hours to build, $0 a month" or "Saves 3 hours a week"). If you'd rather not share one, delete that <div>. -->
+    <div class="gallery">
+      <article class="build-card" id="shep-portal">
+        <div class="media">
+          <figure class="map">
         <a href="/images/maps/rental-maintenance-request.png"><img src="/images/maps/rental-maintenance-request.png" width="4548" height="1516" loading="lazy" alt="Process map, rental maintenance request. Steps in order: 1. Tenant notices an issue. 2. Tenant submits a request with photos by text, email or form. 3. The request is logged with date, unit and priority. 4. Property manager asks: is it an emergency, like no heat, a leak or a safety issue? If yes, an on-call vendor is sent the same day. 5. If no, troubleshoot with the tenant: breaker, filter or reset. 6. Fixed remotely? If yes, log the cost and close the request. 7. If no, approve the scope and schedule a vendor or a self-repair. 8. Vendor sets an access time with the tenant. 9. Vendor completes the repair and sends photos and an invoice. 10. Tenant confirms it's fixed? If no, back to the repair. 11. If yes, pay the vendor, and bill the tenant if the damage was tenant-caused. 12. Log the cost to the property and close the request."></a>
         <figcaption>How a tenant's repair request moves from report to fixed and paid. Tap to open it full size. <a class="pdf" href="/images/maps/rental-maintenance-request.pdf">Open the PDF</a></figcaption>
       </figure>
-    </section>
-
-    <section class="build" id="uchb-crm">
-      <h2>A CRM for buying houses</h2>
-      <p>My partner and I buy houses from owners who need to sell. Off-the-shelf CRMs for that cost a lot and did more than we needed, so I built a simple one.</p>
-      <p>Each seller lead moves through a few stages, from first call to under contract. Follow-ups get set on their own so nobody falls through the cracks. I also gave it tools an AI assistant can use, so I can ask it to look up or update a lead in plain words.</p>
-      <figure class="map">
+        </div>
+        <div class="build-body">
+          <p class="kind">My own app · rentals, lawn care, homestead</p>
+          <h2>Shep Portal</h2>
+          <p>One app I built to run my rentals, my lawn business and the homestead, so I'm not paying for five different apps that don't talk to each other.</p>
+          <dl class="stats">
+            <div><dt>What it cost</dt><dd><span class="ph">[Fill in: to build, then a month]</span></dd></div>
+            <div><dt>What it saves</dt><dd><span class="ph">[Fill in: hours a week or $ a month]</span></dd></div>
+          </dl>
+          <details class="more-info">
+            <summary>More on this one</summary>
+            <p>It tracks the properties and tenants, logs maintenance requests, keeps the books, reads and files scanned paperwork with AI, and keeps call notes. I mostly use it from my phone.</p>
+            <p>What I'd do differently: start smaller. I built pages I never open. Now I only add a page after I've done the job by hand a few times.</p>
+          </details>
+        </div>
+      </article>
+      <article class="build-card" id="uchb-crm">
+        <div class="media">
+          <figure class="map">
         <a href="/images/maps/seller-lead-crm-pipeline.png"><img src="/images/maps/seller-lead-crm-pipeline.png" width="4892" height="1668" loading="lazy" alt="Process map, home seller lead through a CRM. Steps in order: 1. A lead comes in from an ad form or a pre-foreclosure list. 2. The lead is created in the New stage. 3. Acquisitions caller calls the seller, and texts if there's no answer. 4. Reached the seller? If no, a follow-up task is set for calls and texts, then call again. 5. If yes, ask about condition, timeline and reason for selling. 6. Motivated and in the buy box? If no, moved to Nurture or Dead. 7. If yes, the deal lead pulls comps, estimates repairs and sets a max offer. 8. Walkthrough, and ask the seller to name their price. 9. Seller agrees to terms? If no, nurture and check back in 30 to 90 days. 10. If yes, sign a purchase agreement: cash, subject-to or seller finance. 11. Stage moves to Under Contract and title is opened. 12. Due diligence, then close at title to assign, flip or hold. 13. Stage moves to Closed Won."></a>
         <figcaption>How a seller lead moves from first contact to closing. Tap to open it full size. <a class="pdf" href="/images/maps/seller-lead-crm-pipeline.pdf">Open the PDF</a></figcaption>
       </figure>
-    </section>
-
-    <section class="build" id="lawn-care">
-      <h2>The lawn care app</h2>
-      <p>The lawn business runs on a client list, a route schedule and invoices. I used to keep it in my head and a notebook.</p>
-      <p>Now new leads get logged, recurring mows go on the schedule, and invoices go out after the work with reminders if they're late. Payments get matched to the bank so the books stay clean for tax time.</p>
-      <figure class="map">
+        </div>
+        <div class="build-body">
+          <p class="kind">My own app · buying houses</p>
+          <h2>A CRM for buying houses</h2>
+          <p>My partner and I buy houses from owners who need to sell. Off-the-shelf CRMs for that cost a lot and did more than we needed, so I built a simple one.</p>
+          <dl class="stats">
+            <div><dt>What it cost</dt><dd><span class="ph">[Fill in: to build, then a month]</span></dd></div>
+            <div><dt>What it saves</dt><dd><span class="ph">[Fill in: hours a week or $ a month]</span></dd></div>
+          </dl>
+          <details class="more-info">
+            <summary>More on this one</summary>
+            <p>Each seller lead moves through a few stages, from first call to under contract. Follow-ups get set on their own so nobody falls through the cracks. I also gave it tools an AI assistant can use, so I can ask it to look up or update a lead in plain words.</p>
+          </details>
+        </div>
+      </article>
+      <article class="build-card" id="lawn-care">
+        <div class="media">
+          <figure class="map">
         <a href="/images/maps/lawn-care-lead-to-invoice.png"><img src="/images/maps/lawn-care-lead-to-invoice.png" width="4892" height="1516" loading="lazy" alt="Process map, lawn care lead to invoice. Steps in order: 1. Customer asks for a quote. 2. Owner logs the lead in the client list with name, property and service wanted. 3. In the service area and a good fit? If no, declined and referred out. 4. If yes, measure the property by site visit or aerial map. 5. Send a quote for recurring mowing or a one-time job. 6. Customer accepts the quote? If no, the lead is lost and added to next season's follow-up. 7. If yes, add the client to the route schedule. 8. Materials needed? If yes, buy materials and keep receipts. 9. Field crew performs the service or install. 10. Crew marks the visit done and adds photos and notes. 11. Bookkeeping VA sends the invoice for labor plus materials, or a reminder if it's late. 12. Paid by the due date? If no, send a reminder. 13. If yes, record the payment and reconcile the bank."></a>
         <figcaption>How a lawn care lead becomes a scheduled job and a paid invoice. Tap to open it full size. <a class="pdf" href="/images/maps/lawn-care-lead-to-invoice.pdf">Open the PDF</a></figcaption>
       </figure>
-    </section>
-
-    <section class="build" id="ai-agents">
-      <h2>My AI helpers</h2>
-      <p>I have a few AI agents that do the reading and first drafts so I can make the calls.</p>
-      <ul>
-        <li><b>Deal finder.</b> Once a week it screens new listings against what I buy and hands me a short list.</li>
-        <li><b>Reply drafts.</b> It drafts answers to rental questions and messages using my own rules. Nothing goes out until I say send.</li>
-        <li><b>Paperwork.</b> Scan a letter or receipt and it gets read, named and filed.</li>
-        <li><b>Coding help.</b> Coding jobs go to the cheapest AI model that does the job well, and every change gets checked before it ships.</li>
-      </ul>
-      <p>The rule I keep coming back to: AI drafts, I decide. Anything that sends money or speaks for me waits for my OK.</p>
-    </section>
-
-    <section class="build" id="lab-notebook">
-      <h2>Where I learned this: a lab notebook</h2>
-      <p>Before all this I spent 13 years at Chevron. One of the bigger things I worked on was rolling out an electronic lab notebook, the system chemists use to record tests and results instead of paper.</p>
-      <p>That job taught me most of what I use now: map how the work really flows first, then build the tool around it, not the other way around.</p>
-      <figure class="map">
+        </div>
+        <div class="build-body">
+          <p class="kind">Lawn care</p>
+          <h2>The lawn care app</h2>
+          <p>The lawn business runs on a client list, a route schedule and invoices. I used to keep it in my head and a notebook.</p>
+          <dl class="stats">
+            <div><dt>What it cost</dt><dd><span class="ph">[Fill in: to build, then a month]</span></dd></div>
+            <div><dt>What it saves</dt><dd><span class="ph">[Fill in: hours a week or $ a month]</span></dd></div>
+          </dl>
+          <details class="more-info">
+            <summary>More on this one</summary>
+            <p>Now new leads get logged, recurring mows go on the schedule, and invoices go out after the work with reminders if they're late. Payments get matched to the bank so the books stay clean for tax time.</p>
+          </details>
+        </div>
+      </article>
+      <article class="build-card" id="ai-agents">
+        <div class="media">
+          <!-- PLACEHOLDER: screenshot. Save a phone screenshot of one helper at work (like a reply draft, with names blurred)
+               as /images/builds/ai-helpers.png, then replace the div below with:
+               <img src="/images/builds/ai-helpers.png" width="[w]" height="[h]" loading="lazy" alt="[What the screenshot shows]"> -->
+          <div class="shot-slot"><span class="ph">[Screenshot slot: one AI helper at work]</span></div>
+        </div>
+        <div class="build-body">
+          <p class="kind">AI agents</p>
+          <h2>My AI helpers</h2>
+          <p>I have a few AI agents that do the reading and first drafts so I can make the calls.</p>
+          <ul>
+            <li><b>Deal finder.</b> Once a week it screens new listings against what I buy and hands me a short list.</li>
+            <li><b>Reply drafts.</b> It drafts answers to rental questions and messages using my own rules. Nothing goes out until I say send.</li>
+            <li><b>Paperwork.</b> Scan a letter or receipt and it gets read, named and filed.</li>
+            <li><b>Coding help.</b> Coding jobs go to the cheapest AI model that does the job well, and every change gets checked before it ships.</li>
+          </ul>
+          <dl class="stats">
+            <div><dt>What it cost</dt><dd><span class="ph">[Fill in: to build, then a month]</span></dd></div>
+            <div><dt>What it saves</dt><dd><span class="ph">[Fill in: hours a week or $ a month]</span></dd></div>
+          </dl>
+          <details class="more-info">
+            <summary>More on this one</summary>
+            <p>The rule I keep coming back to: AI drafts, I decide. Anything that sends money or speaks for me waits for my OK.</p>
+          </details>
+        </div>
+      </article>
+      <article class="build-card" id="lab-notebook">
+        <div class="media">
+          <figure class="map">
         <a href="/images/maps/lab-sample-to-result-eln.png"><img src="/images/maps/lab-sample-to-result-eln.png" width="4892" height="1668" loading="lazy" alt="Process map, lab sample to result in an electronic lab notebook. Steps in order: 1. A team submits a test request. 2. The request is logged and an experiment is made from a template. 3. Scientist reviews the request and chooses a test method. 4. Request complete? If no, clarify samples, tests or due date with the team, then review again. 5. If yes, lab technician prepares samples and prints barcode labels. 6. Samples are registered and linked to the experiment. 7. Technician runs tests on instruments. 8. Instrument data is captured in the notebook. 9. Scientist reviews and interprets results. 10. QC checks pass? If no, rerun the tests. 11. If yes, a witness reviews and co-signs the entry. 12. The record is locked and results feed dashboards. 13. Results report delivered to the team."></a>
         <figcaption>How a lab test request moves to signed, searchable results. Tap to open it full size. <a class="pdf" href="/images/maps/lab-sample-to-result-eln.pdf">Open the PDF</a></figcaption>
       </figure>
-    </section>
-
-    <p class="endbox"><a href="/ai-check/">Try the AI check</a> <a href="/about/#signup">Get new posts by email</a> <a href="/ask/">Ask for a free check</a></p>
+        </div>
+        <div class="build-body">
+          <p class="kind">Where I learned this · 13 years at Chevron</p>
+          <h2>Where I learned this: a lab notebook</h2>
+          <p>Before all this I spent 13 years at Chevron. One of the bigger things I worked on was rolling out an electronic lab notebook, the system chemists use to record tests and results instead of paper.</p>
+          <details class="more-info">
+            <summary>More on this one</summary>
+            <p>That job taught me most of what I use now: map how the work really flows first, then build the tool around it, not the other way around.</p>
+          </details>
+        </div>
+      </article>
+    </div>
+    <p class="endbox"><a href="/ai-check/">Try the AI check</a> <a href="/tools/">Tools I pay for</a> <a href="/#signup">Get new posts by email</a> <a href="/ask/">Ask for a free check</a></p>
   </section>
 </main>
-<footer><div class="wrap wide">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a><!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></div></footer>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+      <p>Notes from running small businesses in Cookeville, Tennessee. What I tried, what it cost, and what broke.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Posts</a>
+      <a href="/ai-check/">Free AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools I pay for</a>
+      <a href="/about/">About</a>
+      <a href="/ask/">Ask for a free check</a>
+      <a href="/#signup">New posts by email</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="foot-fine">No cookies, no ads. Made in Cookeville, Tennessee.<!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></p>
+  </div>
+</footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js"></script>
 </body>
