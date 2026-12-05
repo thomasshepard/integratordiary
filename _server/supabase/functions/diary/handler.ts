@@ -1,5 +1,5 @@
 // Integrator Diary server function: writes AI check reports and takes the free check form.
-// Routes: POST .../diary/ai-check and POST .../diary/ask
+// Routes: POST .../diary/ai-check, POST .../diary/subscribe and POST .../diary/ask
 // Every outside service is optional and set by environment settings, so a provider can be plugged in later.
 
 export type Env = Record<string, string | undefined>;
@@ -197,6 +197,31 @@ async function addToList(env: Env, f: Fetch, email: string): Promise<boolean> {
   return false;
 }
 
+// Saves an address to diary_subscribers in your own database. A repeat signup is quietly ignored.
+async function saveSubscriber(env: Env, f: Fetch, email: string, source: string): Promise<boolean> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return false;
+  const r = await f(`${env.SUPABASE_URL}/rest/v1/diary_subscribers?on_conflict=email`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      Prefer: "resolution=ignore-duplicates,return=minimal",
+    },
+    body: JSON.stringify({ email: email.toLowerCase(), source }),
+  });
+  return r.ok;
+}
+
+// A per-visitor key for the signup limit: a one-way hash of the IP address and the day, so no IP is stored.
+export async function visitorKey(req: Request, env: Env): Promise<string> {
+  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "unknown").split(",")[0].trim();
+  const day = new Date().toISOString().slice(0, 10);
+  const data = new TextEncoder().encode(`${ip}|${day}|${env.SUPABASE_SERVICE_ROLE_KEY || ""}`);
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+  return Array.from(hash.slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function footer(env: Env, why: string): string {
   return `\n\n--\nIntegrator Diary, integratordiary.com\n${why}\n${env.MAILING_ADDRESS || "[MAILING ADDRESS]"}`;
 }
@@ -260,9 +285,24 @@ export async function handle(req: Request, env: Env, f: Fetch = fetch): Promise<
       if (email && EMAIL_RE.test(email)) {
         emailed = await sendEmail(env, f, email, "Your AI check report",
           reportText(report, answers.business) + footer(env, "You got this because you asked for a copy of your AI check."));
-        if (body.subscribe === true) await addToList(env, f, email);
+        if (body.subscribe === true) {
+          await saveSubscriber(env, f, email, "/ai-check/");
+          await addToList(env, f, email);
+        }
       }
       return json({ report, emailed }, 200, origin);
+    }
+
+    if (path.endsWith("/subscribe")) {
+      const email = clip(body.email, 254).toLowerCase();
+      if (!EMAIL_RE.test(email)) return json({ error: "check the email address" }, 400, origin);
+      const src = clip(body.source, 200);
+      const source = /^\/[\w\-\/.]*$/.test(src) ? src : "";
+      const perVisitor = Number(env.SUBSCRIBE_PER_VISITOR || 5);
+      if (!(await underCap(env, f, `subscribe-ip:${await visitorKey(req, env)}`, perVisitor))) return json({ busy: true }, 429, origin);
+      if (!(await underCap(env, f, "subscribe", Number(env.SUBSCRIBE_DAILY_CAP || 200)))) return json({ busy: true }, 429, origin);
+      if (!(await saveSubscriber(env, f, email, source))) return json({ error: "nowhere to save it" }, 503, origin);
+      return json({ ok: true, message: "Thanks, you're on the list." }, 200, origin);
     }
 
     if (path.endsWith("/ask")) {

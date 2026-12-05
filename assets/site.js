@@ -115,11 +115,59 @@
     });
   });
 
-  // ---- Email signup boxes, wired to the email service's own form and its confirm step
+  // ---- Email signup boxes. With functionUrl set, addresses go to your own list (diary/subscribe).
+  // Otherwise, with emailFormAction set, they go to the email service's own form and its confirm step.
   document.querySelectorAll("[data-signup]").forEach(function (box) {
     var form = box.querySelector("form");
     var off = box.querySelector(".signup-off");
-    if (!cfg.emailFormAction || !form) return;
+    if (!form) return;
+    if (cfg.functionUrl) {
+      var input = form.querySelector("input[type=email]");
+      var btn = form.querySelector("button[type=submit]");
+      var done = box.querySelector(".signup-done");
+      var fine = form.querySelector(".fine");
+      // Hidden field that only bots fill in.
+      var trap = document.createElement("input");
+      trap.type = "text";
+      trap.name = "website";
+      trap.tabIndex = -1;
+      trap.autocomplete = "off";
+      trap.setAttribute("aria-hidden", "true");
+      trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+      form.appendChild(trap);
+      if (fine) fine.innerHTML = 'One short email when a new post goes up. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a>';
+      var status = document.createElement("p");
+      status.className = "fine";
+      status.setAttribute("role", "status");
+      form.appendChild(status);
+      form.hidden = false;
+      if (off) off.hidden = true;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        status.textContent = "Sending...";
+        fetch(cfg.functionUrl.replace(/\/$/, "") + "/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: input.value, source: location.pathname, website: trap.value })
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (!r.ok) throw new Error(r.status === 400 ? "Check the email address and try again." : "busy");
+            count("email-signup");
+            form.hidden = true;
+            if (done) {
+              done.textContent = d.message || "Thanks, you're on the list.";
+              done.hidden = false;
+            }
+          });
+        }).catch(function (err) {
+          btn.disabled = false;
+          status.textContent = err && err.message === "Check the email address and try again." ? err.message : "That didn't go through. Try again in a minute.";
+        });
+      });
+      return;
+    }
+    if (!cfg.emailFormAction) return;
     form.action = cfg.emailFormAction;
     form.method = "post";
     form.target = "_blank";
