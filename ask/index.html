@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask for a free check | Integrator Diary</title>
-<meta name="description" content="Ask for a free check of how fast your business answers new customers.">
+<meta name="description" content="Ask a Cookeville business owner for a free hour on where AI fits your business: go over your AI check, set up the first thing, and leave with a one-page plan.">
+<link rel="canonical" href="https://integratordiary.com/ask/">
 <meta property="og:title" content="Ask for a free check | Integrator Diary">
-<meta property="og:description" content="Ask for a free check of how fast your business answers new customers.">
+<meta property="og:description" content="Ask a Cookeville business owner for a free hour on where AI fits your business: go over your AI check, set up the first thing, and leave with a one-page plan.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://integratordiary.com/ask/">
+<meta property="og:site_name" content="Integrator Diary">
+<meta property="og:image" content="https://integratordiary.com/images/share-default.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -18,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="/">Integrator Diary</a>
     <nav aria-label="Main">
-      <a href="/" aria-current="page">Posts</a>
+      <a href="/">Posts</a>
       <a href="/builds/">Builds</a>
       <a href="/ai-check/">AI check</a>
       <a href="/about/">About</a>
@@ -29,11 +34,58 @@
   <section>
     <a class="back" href="/">← All posts</a>
     <h1>Ask for a free check</h1>
-    <p class="intro">I'll reach out like a customer would, by phone, text and your website form, then send you one page with what I saw and 3 fixes.</p>
-    <div class="soon"><b>The request form is coming soon</b><p>I'm still setting it up. Check back soon.</p></div>
-    <p class="fine">When it's live, I'll only use what you send to run the check and send you the results.</p>
+    <p class="intro">Want a hand figuring out where AI fits your business? I'll go over it with you, help set up the first thing, and leave you a one-page plan. It's free.</p>
+    <p>I'm in Cookeville and can sit down with you or talk by phone.</p>
+    <h2>What you get</h2>
+    <ul>
+      <li>We go over your AI check report together and fix anything it got wrong about your business. No report yet? <a href="/ai-check/">Take the AI check</a> first, or we'll do it together.</li>
+      <li>We set up your first pick, on free or cheap tools.</li>
+      <li>A quick look at how you answer new customers: a call, an after-hours call and your website form, done like a customer would.</li>
+      <li>A one-page plan you keep: what we set up, the next two things to try, and what to skip.</li>
+      <li>A check-in 2 to 4 weeks later to see what it saved.</li>
+    </ul>
+    <p>At the end I'll ask if I can write it up on the Diary. No name unless you say so. A no is fine, and you still get the help.</p>
+    <div class="soon" id="ask-off"><b>The request form is coming soon</b><p>I'm still setting it up. Check back soon.</p></div>
+    <form class="form" id="ask-form" hidden>
+      <div>
+        <label class="q" for="ask-name">Your name</label>
+        <input type="text" id="ask-name" name="name" required maxlength="80" autocomplete="name">
+      </div>
+      <div>
+        <label class="q" for="ask-business">Your business</label>
+        <input type="text" id="ask-business" name="business" required maxlength="120" placeholder="Like lawn care in Algood">
+      </div>
+      <fieldset>
+        <legend>Best way to reach you</legend>
+        <div class="opts">
+          <label><input type="radio" name="reach" value="call" required checked> Call</label>
+          <label><input type="radio" name="reach" value="text"> Text</label>
+          <label><input type="radio" name="reach" value="email"> Email</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="q" for="ask-contact">Your phone number</label>
+        <input type="tel" id="ask-contact" name="contact" required maxlength="120" autocomplete="tel">
+      </div>
+      <div>
+        <label class="q" for="ask-help">What would you like help with first? (optional)</label>
+        <input type="text" id="ask-help" name="help" maxlength="300">
+      </div>
+      <div>
+        <label class="q" for="ask-note">Anything else? (optional)</label>
+        <textarea id="ask-note" name="note" maxlength="1500"></textarea>
+      </div>
+      <label class="tick"><span><input type="checkbox" name="writeup" value="yes"></span> <span>OK if I write this up on the Diary? No name unless you say so.</span></label>
+      <div class="trap" aria-hidden="true"><label for="ask-website">Leave this empty</label><input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="fine">I'll only use this to get back to you about your check. <a href="/privacy/">Privacy</a></p>
+      <button type="submit">Send</button>
+      <p class="status" id="ask-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="notice" id="ask-done" tabindex="-1" hidden><b>Got it.</b><p>I'll get back to you within 1 business day.</p></div>
   </section>
 </main>
-<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a></div></footer>
+<footer><div class="wrap">Integrator Diary · Cookeville, Tennessee · <a href="/privacy/">Privacy</a><!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></div></footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

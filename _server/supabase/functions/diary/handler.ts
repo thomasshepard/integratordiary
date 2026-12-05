@@ -1,0 +1,308 @@
+// Integrator Diary server function: writes AI check reports and takes the free check form.
+// Routes: POST .../diary/ai-check and POST .../diary/ask
+// Every outside service is optional and set by environment settings, so a provider can be plugged in later.
+
+export type Env = Record<string, string | undefined>;
+type Fetch = typeof fetch;
+
+const AREAS = ["calls", "quotes", "scheduling", "invoicing", "bookkeeping", "marketing", "hiring", "paperwork", "followup"];
+const AREA_NAMES: Record<string, string> = {
+  calls: "Calls and texts",
+  quotes: "Quotes and estimates",
+  scheduling: "Scheduling",
+  invoicing: "Invoicing and chasing payments",
+  bookkeeping: "Bookkeeping",
+  marketing: "Marketing and posts",
+  hiring: "Hiring and training",
+  paperwork: "Paperwork",
+  followup: "Following up with customers",
+};
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+
+export const SYSTEM_PROMPT = `You write a short AI check report for a small, owner-run business, for the Integrator Diary, a blog by a business owner in Cookeville, Tennessee.
+
+Rules:
+- Plain words, short sentences, no hype. Write like a practical neighbor, not a salesperson.
+- Only suggest things that fit the business's size, comfort with tech, and monthly budget.
+- Name the kind of tool first. Name a brand only as an example.
+- Never promise dollar savings. Hours back are a rough guess, given as a low and high number.
+- If an answer is too thin to judge, say in "stand" what you couldn't tell.
+- No dashes used as punctuation. Use commas or periods.
+- The prompt is for pick 1 only. It must work pasted into the free version of ChatGPT, Claude or Gemini, with [brackets] for anything the owner fills in.
+
+Reply with JSON only, in exactly this shape:
+{
+  "stand": "2 or 3 sentences on how ready the business is",
+  "picks": [
+    {
+      "title": "short name of the pick",
+      "area": "one of: ${AREAS.join(", ")}",
+      "what": "what AI would do, one sentence",
+      "takes_off": "what it takes off their plate",
+      "setup_time": "about how long it takes to set up",
+      "cost": "rough monthly cost",
+      "hours_low": 1,
+      "hours_high": 3,
+      "first_step": "the first step, one sentence"
+    }
+  ],
+  "prompt": "a prompt to paste for pick 1",
+  "skip": ["one or two things to skip for now, each with why, one sentence each"],
+  "this_week": "one thing to do in under an hour this week"
+}
+Give exactly 3 picks, best first.`;
+
+function json(body: unknown, status: number, origin: string): Response {
+  return new Response(status === 204 ? null : JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Vary": "Origin",
+    },
+  });
+}
+
+function clip(v: unknown, n: number): string {
+  return typeof v === "string" ? v.trim().slice(0, n) : "";
+}
+function list(v: unknown, allowed?: string[], max = 9): string[] {
+  if (!Array.isArray(v)) return [];
+  return v.filter((x) => typeof x === "string" && (!allowed || allowed.includes(x))).slice(0, max).map((x) => (x as string).slice(0, 40));
+}
+function noDashes(s: string): string {
+  return s.replace(/\s*[\u2013\u2014]\s*/g, ", ");
+}
+
+// ---- Daily cap, kept in Supabase (diary_bump). With no database settings, the cap is skipped.
+async function underCap(env: Env, f: Fetch, kind: string, cap: number): Promise<boolean> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return true;
+  const r = await f(`${env.SUPABASE_URL}/rest/v1/rpc/diary_bump`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+    },
+    body: JSON.stringify({ p_kind: kind, p_cap: cap }),
+  });
+  if (!r.ok) throw new Error(`cap check failed: ${r.status}`);
+  return (await r.json()) === true;
+}
+
+// ---- AI call. Any service with an OpenAI-style chat endpoint works (OpenRouter by default).
+export function normalize(raw: unknown): Record<string, unknown> | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const picks = (Array.isArray(r.picks) ? r.picks : []).slice(0, 3).map((p) => {
+    const q = (p ?? {}) as Record<string, unknown>;
+    let lo = Math.max(0, Math.min(40, Math.round(Number(q.hours_low))));
+    let hi = Math.max(0, Math.min(40, Math.round(Number(q.hours_high))));
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = NaN; hi = NaN; }
+    if (lo > hi) [lo, hi] = [hi, lo];
+    return {
+      title: noDashes(clip(q.title, 120)),
+      area: AREAS.includes(q.area as string) ? q.area : "",
+      what: noDashes(clip(q.what, 400)),
+      takes_off: noDashes(clip(q.takes_off, 300)),
+      setup_time: noDashes(clip(q.setup_time, 120)),
+      cost: noDashes(clip(q.cost, 120)),
+      hours_low: Number.isFinite(lo) ? lo : null,
+      hours_high: Number.isFinite(hi) ? hi : null,
+      first_step: noDashes(clip(q.first_step, 300)),
+    };
+  }).filter((p) => p.title);
+  if (!picks.length) return null;
+  return {
+    stand: noDashes(clip(r.stand, 800)),
+    picks,
+    prompt: clip(r.prompt, 2000),
+    skip: (Array.isArray(r.skip) ? r.skip : []).slice(0, 2).map((s) => noDashes(clip(s, 300))).filter(Boolean),
+    this_week: noDashes(clip(r.this_week, 400)),
+  };
+}
+
+function describe(a: Record<string, unknown>): string {
+  const week = (a.week as string[]).map((w) => AREA_NAMES[w] ?? w).join(", ");
+  return [
+    `Business: ${a.business}`,
+    `People: ${a.size}`,
+    `Where the week goes: ${week}`,
+    `Runs things on: ${(a.tools as string[]).join(", ") || "not given"}`,
+    `One job they'd hand off: ${a.handoff || "not given"}`,
+    `AI use so far: ${a.ai_use}`,
+    `Feelings about new tech: ${a.tech}`,
+    `Monthly budget for a tool: ${a.budget}`,
+  ].join("\n");
+}
+
+async function askAI(env: Env, f: Fetch, answers: Record<string, unknown>) {
+  const r = await f(env.AI_API_URL || "https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.AI_API_KEY}` },
+    body: JSON.stringify({
+      model: env.AI_MODEL,
+      temperature: 0.4,
+      max_tokens: 1800,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        { role: "user", content: describe(answers) },
+      ],
+    }),
+  });
+  if (!r.ok) throw new Error(`AI call failed: ${r.status}`);
+  const data = await r.json();
+  const text: string = data?.choices?.[0]?.message?.content ?? "";
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new Error("AI reply had no JSON");
+  return normalize(JSON.parse(text.slice(start, end + 1)));
+}
+
+// ---- Email. Sending (report copies, form alerts) and the list are separate, so each can be any service.
+async function sendEmail(env: Env, f: Fetch, to: string, subject: string, text: string): Promise<boolean> {
+  if (env.EMAIL_SEND_PROVIDER === "resend" && env.RESEND_API_KEY && env.EMAIL_FROM) {
+    const r = await f("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.RESEND_API_KEY}` },
+      body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], subject, text }),
+    });
+    return r.ok;
+  }
+  return false; // No sending service set up yet.
+}
+
+// Adds an address to the email list as unconfirmed, so the service sends its own confirm email.
+async function addToList(env: Env, f: Fetch, email: string): Promise<boolean> {
+  if (env.LIST_PROVIDER === "buttondown" && env.BUTTONDOWN_API_KEY) {
+    const r = await f("https://api.buttondown.com/v1/subscribers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Token ${env.BUTTONDOWN_API_KEY}` },
+      body: JSON.stringify({ email_address: email, type: "unactivated", tags: ["ai-check"] }),
+    });
+    return r.ok;
+  }
+  if (env.LIST_PROVIDER === "mailerlite" && env.MAILERLITE_API_KEY) {
+    const r = await f("https://connect.mailerlite.com/api/subscribers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.MAILERLITE_API_KEY}` },
+      body: JSON.stringify({ email, status: "unconfirmed", groups: env.MAILERLITE_GROUP_ID ? [env.MAILERLITE_GROUP_ID] : [] }),
+    });
+    return r.ok;
+  }
+  return false;
+}
+
+function footer(env: Env, why: string): string {
+  return `\n\n--\nIntegrator Diary, integratordiary.com\n${why}\n${env.MAILING_ADDRESS || "[MAILING ADDRESS]"}`;
+}
+
+export function reportText(r: Record<string, unknown>, business: string): string {
+  const picks = r.picks as Record<string, unknown>[];
+  const lines = [`Your AI check${business ? ": " + business : ""}`, "", "WHERE YOU STAND", String(r.stand ?? ""), "", "START HERE"];
+  picks.forEach((p, i) => {
+    lines.push(`${i + 1}. ${p.title}`);
+    if (p.what) lines.push(`   ${p.what}`);
+    if (p.takes_off) lines.push(`   Takes off your plate: ${p.takes_off}`);
+    if (p.setup_time) lines.push(`   Setup: ${p.setup_time}`);
+    if (p.cost) lines.push(`   Rough cost: ${p.cost}`);
+    if (p.hours_low != null) lines.push(`   Time back: about ${p.hours_low} to ${p.hours_high} hours a week. That's a guess.`);
+    if (p.first_step) lines.push(`   First step: ${p.first_step}`);
+  });
+  if (r.prompt) lines.push("", "PASTE THIS PROMPT (for your first pick)", String(r.prompt));
+  const skip = r.skip as string[];
+  if (skip?.length) lines.push("", "SKIP FOR NOW", ...skip.map((s) => `- ${s}`));
+  if (r.this_week) lines.push("", "THIS WEEK", String(r.this_week));
+  lines.push("", "Want a hand setting up your first pick? It's free: https://integratordiary.com/ask/");
+  return lines.join("\n");
+}
+
+// ---- Routes
+export async function handle(req: Request, env: Env, f: Fetch = fetch): Promise<Response> {
+  const origin = env.ALLOWED_ORIGIN || "https://integratordiary.com";
+  if (req.method === "OPTIONS") return json(null, 204, origin);
+  if (req.method !== "POST") return json({ error: "POST only" }, 405, origin);
+  const path = new URL(req.url).pathname.replace(/\/+$/, "");
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "bad request" }, 400, origin);
+  }
+  if (clip(body.website, 200)) return json({ ok: true }, 200, origin); // Bot filled the hidden field.
+
+  try {
+    if (path.endsWith("/ai-check")) {
+      const a = (body.answers ?? {}) as Record<string, unknown>;
+      const answers = {
+        business: clip(a.business, 80),
+        size: clip(a.size, 10),
+        week: list(a.week, AREAS, 3),
+        tools: list(a.tools, undefined, 7),
+        handoff: clip(a.handoff, 200),
+        ai_use: clip(a.ai_use, 20),
+        tech: clip(a.tech, 20),
+        budget: clip(a.budget, 20),
+      };
+      if (!answers.business || !answers.week.length) return json({ error: "missing answers" }, 400, origin);
+      if (!env.AI_API_KEY || !env.AI_MODEL) return json({ error: "not set up" }, 503, origin);
+      if (!(await underCap(env, f, "ai-check", Number(env.DAILY_CAP || 30)))) return json({ busy: true }, 429, origin);
+
+      const report = await askAI(env, f, answers);
+      if (!report) return json({ error: "no report" }, 502, origin);
+
+      let emailed = false;
+      const email = clip(body.email, 254);
+      if (email && EMAIL_RE.test(email)) {
+        emailed = await sendEmail(env, f, email, "Your AI check report",
+          reportText(report, answers.business) + footer(env, "You got this because you asked for a copy of your AI check."));
+        if (body.subscribe === true) await addToList(env, f, email);
+      }
+      return json({ report, emailed }, 200, origin);
+    }
+
+    if (path.endsWith("/ask")) {
+      const ask = {
+        name: clip(body.name, 80),
+        business: clip(body.business, 120),
+        reach: ["call", "text", "email"].includes(body.reach as string) ? (body.reach as string) : "",
+        contact: clip(body.contact, 120),
+        help: clip(body.help, 300),
+        note: clip(body.note, 1500),
+        writeup: body.writeup === true,
+      };
+      if (!ask.name || !ask.business || !ask.reach || !ask.contact) return json({ error: "missing fields" }, 400, origin);
+      if (!(await underCap(env, f, "ask", Number(env.ASK_DAILY_CAP || 50)))) return json({ busy: true }, 429, origin);
+
+      let saved = false;
+      if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+        const r = await f(`${env.SUPABASE_URL}/rest/v1/diary_asks`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+            Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify(ask),
+        });
+        saved = r.ok;
+      }
+      let told = false;
+      if (env.OWNER_EMAIL) {
+        told = await sendEmail(env, f, env.OWNER_EMAIL, `Free check request: ${ask.business}`,
+          [`Name: ${ask.name}`, `Business: ${ask.business}`, `Reach by: ${ask.reach}, ${ask.contact}`,
+            `Help with first: ${ask.help || "not given"}`, `Note: ${ask.note || "none"}`,
+            `OK to write it up: ${ask.writeup ? "yes, no name unless they say so" : "no"}`].join("\n"));
+      }
+      if (!saved && !told) return json({ error: "nowhere to send it" }, 503, origin);
+      return json({ ok: true }, 200, origin);
+    }
+  } catch (err) {
+    console.error(err);
+    return json({ error: "server error" }, 500, origin);
+  }
+  return json({ error: "not found" }, 404, origin);
+}
