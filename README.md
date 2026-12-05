@@ -4,7 +4,7 @@ The site at https://integratordiary.com. Plain HTML and CSS, served by GitHub Pa
 
 - Don't delete or edit `CNAME`. It points the domain at this site.
 - Pushing to main publishes live.
-- Folders starting with `_` (`_drafts`, `_server`) and files starting with `_` aren't published.
+- Folders starting with `_` (like `_server`) and files starting with `_` aren't published.
 
 ## Settings
 
@@ -16,7 +16,7 @@ The site at https://integratordiary.com. Plain HTML and CSS, served by GitHub Pa
 
 ## Adding a post
 
-1. Copy `posts/_template.html` to `posts/<short-name>/index.html` and fill it in. Launch post slots are ready in `_drafts/`.
+1. Copy `posts/_template.html` to `posts/<short-name>/index.html` and fill it in.
 2. Categories are `ai-checks`, `builds`, `maps` and `notes`. A post can have more than one. Use them in the post's `data-related`, and on the home page in `data-cat` with a matching `cat` label.
 3. On `index.html`, copy the card template in the comment at the top of the post list and put the new card first. Fill in the cover art, reading time (about 230 words a minute) and a one-line takeaway. Once there are 3 or more posts, turn the "Start here" strip back on (it's in a comment above the filters) and pick its posts by hand.
 4. Add the post to `assets/posts.json`. That list feeds "More like this" at the end of posts and the related posts in AI check reports. `areas` matches the AI check's week answers: calls, quotes, scheduling, invoicing, bookkeeping, marketing, hiring, paperwork, followup.

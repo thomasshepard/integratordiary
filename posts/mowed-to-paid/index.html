@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lawn invoices that send themselves | Integrator Diary</title>
-<meta name="description" content="[One line on what's in it.]">
-<link rel="canonical" href="https://integratordiary.com/posts/lawn-invoices-that-send-themselves/">
-<meta property="og:title" content="Lawn invoices that send themselves | Integrator Diary">
-<meta property="og:description" content="[One line on what's in it.]">
+<title>From mowed to paid: how I bill for lawn care now | Integrator Diary</title>
+<meta name="description" content="How a mowed yard turns into a paid invoice in my lawn business, what broke, and a map of every step you can copy.">
+<link rel="canonical" href="https://integratordiary.com/posts/mowed-to-paid/">
+<meta property="og:title" content="From mowed to paid: how I bill for lawn care now | Integrator Diary">
+<meta property="og:description" content="How a mowed yard turns into a paid invoice in my lawn business, what broke, and a map of every step you can copy.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://integratordiary.com/posts/lawn-invoices-that-send-themselves/">
+<meta property="og:url" content="https://integratordiary.com/posts/mowed-to-paid/">
 <meta property="og:site_name" content="Integrator Diary">
 <meta property="og:image" content="https://integratordiary.com/images/share-default.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,24 +37,34 @@
 </header>
 <main id="main" class="wrap">
   <section>
-    <!-- Launch post slot. When the post is ready: move this folder to posts/lawn-invoices-that-send-themselves/, fill in the brackets,
-         then add it to assets/posts.json, index.html (lead post or list) and sitemap.xml. -->
     <a class="back" href="/">← All posts</a>
     <div class="post-hero"><svg class="cover cv-builds" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-builds"/></svg></div>
     <article class="post">
-      <div class="meta"><span class="cat">Builds</span><span class="cat">Maps</span><time datetime="[YYYY-MM-DD]">[Mon D, YYYY]</time><span>· [N] min read</span></div>
-      <h1>Lawn invoices that send themselves</h1>
-      <div class="short"><b>The short version</b><p>[One or two lines a reader can use even if they stop here.]</p></div>
-      <p>[Your detail: how chasing mowing payments used to go.] Now the invoice goes out the day the lawn's cut.</p>
-      <p>[Post body goes here. Drafted in the integrator-diary channel.]</p>
+      <div class="meta"><span class="cat">Builds</span><span class="cat">Maps</span><time datetime="2026-12-05">Dec 5, 2026</time><span>· 2 min read</span></div>
+      <h1>From mowed to paid: how I bill for lawn care now</h1>
+      <div class="short"><b>The short version</b><p>Find the step where money gets stuck, usually between &quot;job done&quot; and &quot;invoice sent,&quot; and close that gap first.</p></div>
+      <p>When I started, the lawn business lived in my head and a notebook. I'd mow all day, then try to remember at night who I'd mowed, who I'd billed and who still owed me.</p>
+      <h2>The problem</h2>
+      <p>Mowing is the same yards every week or two. The work was never the hard part. Keeping track of it was. A missed invoice is just a free mow.</p>
+      <h2>What I built</h2>
+      <p>It lives in the same app I built for my rentals. Before I quote a new yard, I look at it on a satellite map. Once they say yes, the yard goes on my mow schedule.</p>
+      <p>When I mark a visit done, the app makes the invoice in Stripe, and I text the customer the link. They pay by card or bank transfer from their phone. If it isn't paid by the due date, a reminder goes out. When it's paid, it shows up against the bank, so the books are clean at tax time.</p>
+      <p>Extra jobs work a little different. I buy the materials, keep the receipts, and the invoice has labor plus materials on it. I usually send a couple of photos of the finished job with it.</p>
+      <h2>What it cost</h2>
+      <p>Stripe takes a small fee on each payment. Everything else runs on tools I was already paying for. Building it took a few weekends.</p>
+      <h2>What broke</h2>
+      <p>For a while the app showed the wrong paid status on some invoices. Stripe always had it right, so now Stripe is the one I trust and the app is just the view. I also marked invoices paid by hand for longer than I'd like to admit before that synced on its own.</p>
+      <h2>The map</h2>
+      <p>Here's every step from a new lead to a paid invoice. You don't need my app to use it.</p>
+      <figure class="map">
+        <a href="/images/maps/lawn-care-lead-to-invoice.png"><img src="/images/maps/lawn-care-lead-to-invoice.png" width="4892" height="1516" loading="lazy" alt="Process map, lawn care lead to invoice. Steps in order: 1. Customer asks for a quote. 2. Owner logs the lead in the client list with name, property and service wanted. 3. In the service area and a good fit? If no, declined and referred out. 4. If yes, measure the property by site visit or aerial map. 5. Send a quote for recurring mowing or a one-time job. 6. Customer accepts the quote? If no, the lead is lost and added to next season's follow-up. 7. If yes, add the client to the route schedule. 8. Materials needed? If yes, buy materials and keep receipts. 9. Field crew performs the service or install. 10. Crew marks the visit done and adds photos and notes. 11. Owner sends the invoice for labor plus materials, or a reminder if it's late. 12. Paid by the due date? If no, send a reminder. 13. If yes, record the payment and reconcile the bank."></a>
+        <figcaption>How a lawn care lead becomes a scheduled job and a paid invoice. Tap to open it full size. <a class="pdf" href="/images/maps/lawn-care-lead-to-invoice.pdf">Open the PDF</a></figcaption>
+      </figure>
       <aside class="takehome">
-        <h2>Take this with you</h2>
-        <p>The whole flow from a new lead to a paid invoice. Steal the steps, skip the ones you don't need.</p>
-        <figure class="map">
-          <a href="/images/maps/lawn-care-lead-to-invoice.png"><img src="/images/maps/lawn-care-lead-to-invoice.png" width="4892" height="1516" loading="lazy" alt="[Use the same alt text as the lawn care map on the Builds page.]"></a>
-          <figcaption>How a lawn care lead becomes a scheduled job and a paid invoice. Tap to open it full size. <a class="pdf" href="/images/maps/lawn-care-lead-to-invoice.pdf">Open the PDF</a></figcaption>
-        </figure>
+        <h2>Use this yourself</h2>
+        <p>Look at the map and circle the step where money gets stuck in your business. For most service businesses it's between "job done" and "invoice sent." Close that gap first, even if the fix is just a rule that invoices go out the same day.</p>
       </aside>
+      <p class="askbox">Want a hand setting this up for your business? It's free. <a href="/ask/">Ask for a free check</a></p>
       <div class="related" data-related="builds maps" hidden>
         <b>More like this</b>
         <ul></ul>
