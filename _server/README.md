@@ -25,12 +25,14 @@ Each of the three also emails you an alert with what the person sent (see Alerts
 | `AI_API_KEY`, `AI_MODEL` | The AI that writes reports. Any OpenAI-style chat service. | Yes, for the AI check |
 | `AI_API_URL` | Defaults to OpenRouter. | No |
 | `AI_REASONING` | `off` turns off the model's thinking step on OpenRouter. Free thinking models need it, or they spend the whole reply thinking and send no report. | Only for thinking models |
+| `AI_MODEL_FALLBACK` | Backup model, tried once when the main one answers busy (429) or down (5xx). Defaults to `nvidia/nemotron-3-ultra-550b-a55b:free` on OpenRouter. `off` turns the retry off. A retry still counts as one report toward `DAILY_CAP`. | No |
 | `DAILY_CAP` | Reports per day before the "busy" message. Default 30. | No |
 | `ASK_DAILY_CAP` | Form sends per day. Default 50. | No |
 | `SUBSCRIBE_DAILY_CAP` | Signups per day, all visitors together. Default 200. | No |
 | `SUBSCRIBE_PER_VISITOR` | Signups per visitor per day. Default 5. The visitor is a one-way hash of the IP address and the day, so no IP is stored. | No |
 | `ALLOWED_ORIGIN` | Defaults to `https://integratordiary.com`. | No |
-| `RESEND_API_KEY` | Resend key for the alert emails (free tier). | No. Without it, no alerts go out and nothing else changes. |
+| `DIARY_RESEND_API_KEY` | Resend key for the alert emails (free tier), only for this site. Used first, so the shared `RESEND_API_KEY` other projects use can stay as it is. | No |
+| `RESEND_API_KEY` | Used when `DIARY_RESEND_API_KEY` isn't set. | No. Without either key, no alerts go out and nothing else changes. |
 | `NOTIFY_TO` | Where alerts go. Use the address your Resend account is signed up with. Commas for more than one. Set it as a secret, never in this repo, because the repo is public. | No. Without it, no alerts. |
 | `NOTIFY_FROM` | Who alerts come from. Defaults to `Integrator Diary <onboarding@resend.dev>`, which works with no domain set up, but only to your Resend account's own address. | No |
 | `EMAIL_SEND_PROVIDER` = `resend`, `EMAIL_FROM` | Sends AI check report copies to visitors. Needs your own domain verified in Resend first. | No |
@@ -45,7 +47,7 @@ You get one email for each AI check (the 8 answers, their email if they gave one
 
 - Everything a visitor typed is escaped in the email, and line breaks are taken out of the subject.
 - A failed or slow alert never breaks the visitor's request. It's logged and skipped, with an 8 second limit.
-- To turn alerts on: make a free Resend account, create an API key, then `supabase secrets set RESEND_API_KEY=re_... NOTIFY_TO=you@yourmail.com` and redeploy the function.
+- To turn alerts on: make a free Resend account, create an API key, then `supabase secrets set DIARY_RESEND_API_KEY=re_... NOTIFY_TO=you@yourmail.com` and redeploy the function.
 
 ## Cost
 

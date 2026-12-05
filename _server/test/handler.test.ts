@@ -3,7 +3,7 @@
 // (Node 22.18 or newer runs .ts files directly. Deno works too: deno test _server/test/)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handle, escapeHtml, alertBodies, notify } from "../supabase/functions/diary/handler.ts";
+import { handle, escapeHtml, alertBodies, notify, DEFAULT_FALLBACK_MODEL } from "../supabase/functions/diary/handler.ts";
 
 type Call = { url: string; body: any; headers: Record<string, string> };
 
@@ -19,10 +19,12 @@ const REPORT = {
   this_week: "Write one paragraph.",
 };
 
-// A fake fetch: records every call, answers Resend with resendStatus, the AI with REPORT,
+// A fake fetch: records every call, answers Resend with resendStatus, the AI with REPORT
+// (or with the statuses in aiStatus, one per AI call, until they run out),
 // and Supabase with ok (cap checks say "under the cap").
-function fakeFetch(opts: { resendStatus?: number; resendThrows?: boolean; aiFails?: boolean } = {}) {
+function fakeFetch(opts: { resendStatus?: number; resendThrows?: boolean; aiFails?: boolean; aiStatus?: number[] } = {}) {
   const calls: Call[] = [];
+  const aiStatus = [...(opts.aiStatus || [])];
   const f = (async (url: string, init: any = {}) => {
     const body = init.body ? JSON.parse(init.body) : null;
     calls.push({ url, body, headers: init.headers || {} });
@@ -32,12 +34,14 @@ function fakeFetch(opts: { resendStatus?: number; resendThrows?: boolean; aiFail
     }
     if (url.includes("openrouter")) {
       if (opts.aiFails) return new Response("nope", { status: 500 });
+      const st = aiStatus.shift();
+      if (st) return new Response("nope", { status: st });
       return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(REPORT) } }] }), { status: 200 });
     }
     if (url.includes("/rpc/diary_bump")) return new Response("true", { status: 200 });
     return new Response(null, { status: 201 });
   }) as unknown as typeof fetch;
-  return { f, calls, resend: () => calls.filter((c) => c.url.startsWith("https://api.resend.com")) };
+  return { f, calls, ai: () => calls.filter((c) => c.url.includes("openrouter")), resend: () => calls.filter((c) => c.url.startsWith("https://api.resend.com")) };
 }
 
 const BASE_ENV = {
@@ -176,4 +180,49 @@ test("helpers: escapeHtml, alertBodies and NOTIFY_FROM / several NOTIFY_TO", asy
   assert.equal(ok, true);
   assert.deepEqual(resend()[0].body.to, ["a@example.com", "b@example.com"]);
   assert.equal(resend()[0].body.from, "Diary <hi@example.com>");
+});
+
+test("AI check tries the backup model once when the main one is busy, and counts one report", async () => {
+  const { f, calls, ai } = fakeFetch({ aiStatus: [429] });
+  const r = await handle(post("/ai-check", CHECK), { ...BASE_ENV, AI_REASONING: "off" }, f);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).report.picks.length, 3);
+  assert.deepEqual(ai().map((c) => c.body.model), ["free-model", DEFAULT_FALLBACK_MODEL]);
+  assert.ok(ai().every((c) => c.body.reasoning?.enabled === false));
+  const bumps = calls.filter((c) => c.url.includes("/rpc/diary_bump") && c.body.p_kind === "ai-check");
+  assert.equal(bumps.length, 1);
+  assert.equal(bumps[0].body.p_cap, 30);
+});
+
+test("backup model: 5xx retries with AI_MODEL_FALLBACK, 4xx and \"off\" don't retry", async () => {
+  let t = fakeFetch({ aiStatus: [503, 500] });
+  let r = await handle(post("/ai-check", CHECK), { ...BASE_ENV, AI_MODEL_FALLBACK: "backup-model" }, t.f);
+  assert.equal(r.status, 502);
+  assert.deepEqual(t.ai().map((c) => c.body.model), ["free-model", "backup-model"]);
+
+  t = fakeFetch({ aiStatus: [400] });
+  r = await handle(post("/ai-check", CHECK), BASE_ENV, t.f);
+  assert.equal(r.status, 502);
+  assert.equal(t.ai().length, 1);
+
+  t = fakeFetch({ aiStatus: [429] });
+  r = await handle(post("/ai-check", CHECK), { ...BASE_ENV, AI_MODEL_FALLBACK: "off" }, t.f);
+  assert.equal(r.status, 502);
+  assert.equal(t.ai().length, 1);
+});
+
+test("alerts use DIARY_RESEND_API_KEY first, then RESEND_API_KEY", async () => {
+  let t = fakeFetch();
+  await handle(post("/subscribe", { email: "c@example.com", source: "/" }), { ...ALERT_ENV, DIARY_RESEND_API_KEY: "re_diary" }, t.f);
+  assert.equal(t.resend()[0].headers.Authorization, "Bearer re_diary");
+
+  t = fakeFetch();
+  const { RESEND_API_KEY: _drop, ...noShared } = ALERT_ENV;
+  await handle(post("/subscribe", { email: "d@example.com", source: "/" }), { ...noShared, DIARY_RESEND_API_KEY: "re_diary" }, t.f);
+  assert.equal(t.resend().length, 1);
+  assert.equal(t.resend()[0].headers.Authorization, "Bearer re_diary");
+
+  t = fakeFetch();
+  await handle(post("/subscribe", { email: "e@example.com", source: "/" }), ALERT_ENV, t.f);
+  assert.equal(t.resend()[0].headers.Authorization, "Bearer re_test");
 });
