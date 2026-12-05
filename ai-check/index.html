@@ -40,20 +40,8 @@
     <h1>What could AI do in your business?</h1>
     <p class="intro">Answer 8 quick questions about how your week goes. You'll get a plain report with where to start. About 3 minutes.</p>
     <p class="notice" id="demo-note" hidden><b>Sample mode</b> Nothing you type here is sent anywhere. You'll see a sample report for a made-up lawn care business.</p>
-    <div class="soon" id="check-off"><b>Coming soon</b><p>I'm still building this one. Here's what it will ask, and what you'll get back.</p>
-      <ol>
-        <li>What kind of business do you run?</li>
-        <li>How many people work in it?</li>
-        <li>Where does most of your week go?</li>
-        <li>What do you run things on now?</li>
-        <li>What's one job you'd hand off tomorrow if you could?</li>
-        <li>Have you used any AI tools yet?</li>
-        <li>How do you feel about new tech?</li>
-        <li>What would you spend a month on a tool that saves you real time?</li>
-      </ol>
-      <p>You'll get where you stand, 3 picks to start with, a prompt to paste for the first one, what to skip for now, and one thing to do this week.</p>
-    </div>
-    <form class="form" id="check-form" hidden>
+    <div class="soon" id="check-off" hidden><b>The AI check is taking a break</b><p>It isn't answering right now. Try again later, or <a href="/ask/">ask me directly</a>.</p></div>
+    <form class="form" id="check-form">
       <div>
         <label class="q" for="q-business">1. What kind of business do you run?</label>
         <input type="text" id="q-business" name="business" required maxlength="80" placeholder="Like lawn care or HVAC">
@@ -125,13 +113,13 @@
         </div>
       </fieldset>
       <div class="copybox">
-        <label class="q" for="q-email">Email me a copy (optional)</label>
+        <label class="q" for="q-email">Your email (optional)</label>
         <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@example.com">
         <label class="tick"><span><input type="checkbox" name="subscribe" value="yes"></span> <span>Also send me new Diary posts. One short email per post, unsubscribe anytime.</span></label>
-        <p class="fine">Leave it blank and nothing is kept. With an email, I send the report there and only add you to the list if you tick the box.</p>
+        <p class="fine">Leave it blank if you like. With an email, I can follow up on your report. I only add you to the list if you tick the box.</p>
       </div>
       <div class="trap" aria-hidden="true"><label for="q-website">Leave this empty</label><input type="text" id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="fine">Your answers go to an AI to write the report. They aren't saved. Don't put in anything private. <a href="/privacy/">Privacy</a></p>
+      <p class="fine">Your answers go to an AI to write the report, and I get a copy by email so I can see how the check is used. They aren't saved anywhere else. Don't put in anything private. <a href="/privacy/">Privacy</a></p>
       <button type="submit">Get my report</button>
       <p class="status" id="check-status" role="status" aria-live="polite"></p>
     </form>

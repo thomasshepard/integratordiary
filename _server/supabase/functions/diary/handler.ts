@@ -1,4 +1,5 @@
-// Integrator Diary server function: writes AI check reports and takes the free check form.
+// Integrator Diary server function: writes AI check reports, takes the free check form and email signups,
+// and emails the site owner about each one.
 // Routes: POST .../diary/ai-check, POST .../diary/subscribe and POST .../diary/ask
 // Every outside service is optional and set by environment settings, so a provider can be plugged in later.
 
@@ -176,6 +177,58 @@ async function sendEmail(env: Env, f: Fetch, to: string, subject: string, text: 
   return false; // No sending service set up yet.
 }
 
+// ---- Alerts to the site owner: one email per AI check, free check request and signup, through Resend.
+// Needs RESEND_API_KEY and NOTIFY_TO (both function secrets, never in the repo). Missing either: no email, no error.
+// From defaults to onboarding@resend.dev, which Resend lets send to the account's own address with no domain set up.
+export function escapeHtml(v: string): string {
+  return v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+}
+function oneLine(v: string): string {
+  return v.replace(/[\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
+}
+export type Field = [string, string];
+export function alertBodies(title: string, fields: Field[]): { text: string; html: string } {
+  const text = [title, "", ...fields.map(([k, v]) => `${k}: ${v || "not given"}`)].join("\n");
+  const rows = fields.map(([k, v]) =>
+    `<tr><th align="left" valign="top" style="padding:4px 12px 4px 0">${escapeHtml(k)}</th><td style="padding:4px 0;white-space:pre-wrap">${escapeHtml(v || "not given")}</td></tr>`
+  ).join("");
+  const html = `<p><b>${escapeHtml(title)}</b></p><table cellspacing="0" cellpadding="0">${rows}</table>`;
+  return { text, html };
+}
+export async function notify(env: Env, f: Fetch, subject: string, fields: Field[]): Promise<boolean> {
+  if (!env.RESEND_API_KEY || !env.NOTIFY_TO) return false;
+  const to = env.NOTIFY_TO.split(",").map((x) => x.trim()).filter(Boolean);
+  if (!to.length) return false;
+  const title = oneLine(subject).slice(0, 150);
+  const { text, html } = alertBodies(title, fields);
+  try {
+    const r = await f("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.RESEND_API_KEY}` },
+      body: JSON.stringify({ from: env.NOTIFY_FROM || "Integrator Diary <onboarding@resend.dev>", to, subject: title, text, html }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) console.error(`alert email failed: ${r.status}`);
+    return r.ok;
+  } catch (err) {
+    console.error("alert email failed", err);
+    return false;
+  }
+}
+
+function answerFields(a: Record<string, unknown>): Field[] {
+  return [
+    ["Business", String(a.business ?? "")],
+    ["People", String(a.size ?? "")],
+    ["Where the week goes", (a.week as string[]).map((w) => AREA_NAMES[w] ?? w).join(", ")],
+    ["Runs things on", (a.tools as string[]).join(", ")],
+    ["One job they'd hand off", String(a.handoff ?? "")],
+    ["AI use so far", String(a.ai_use ?? "")],
+    ["Feelings about new tech", String(a.tech ?? "")],
+    ["Monthly budget", String(a.budget ?? "")],
+  ];
+}
+
 // Adds an address to the email list as unconfirmed, so the service sends its own confirm email.
 async function addToList(env: Env, f: Fetch, email: string): Promise<boolean> {
   if (env.LIST_PROVIDER === "buttondown" && env.BUTTONDOWN_API_KEY) {
@@ -277,12 +330,24 @@ export async function handle(req: Request, env: Env, f: Fetch = fetch): Promise<
       if (!env.AI_API_KEY || !env.AI_MODEL) return json({ error: "not set up" }, 503, origin);
       if (!(await underCap(env, f, "ai-check", Number(env.DAILY_CAP || 30)))) return json({ busy: true }, 429, origin);
 
-      const report = await askAI(env, f, answers);
+      let report: Record<string, unknown> | null = null;
+      try {
+        report = await askAI(env, f, answers);
+      } catch (err) {
+        console.error(err);
+      }
+      const email = clip(body.email, 254);
+      const goodEmail = !!email && EMAIL_RE.test(email);
+      await notify(env, f, `AI check: ${answers.business}`, [
+        ...answerFields(answers),
+        ["Email", goodEmail ? email : ""],
+        ["Wants new posts", goodEmail && body.subscribe === true ? "yes" : "no"],
+        ["Report", report ? (report.picks as Record<string, unknown>[]).map((p, i) => `${i + 1}. ${p.title}`).join("\n") : "failed, the visitor saw an error"],
+      ]);
       if (!report) return json({ error: "no report" }, 502, origin);
 
       let emailed = false;
-      const email = clip(body.email, 254);
-      if (email && EMAIL_RE.test(email)) {
+      if (goodEmail) {
         emailed = await sendEmail(env, f, email, "Your AI check report",
           reportText(report, answers.business) + footer(env, "You got this because you asked for a copy of your AI check."));
         if (body.subscribe === true) {
@@ -302,6 +367,7 @@ export async function handle(req: Request, env: Env, f: Fetch = fetch): Promise<
       if (!(await underCap(env, f, `subscribe-ip:${await visitorKey(req, env)}`, perVisitor))) return json({ busy: true }, 429, origin);
       if (!(await underCap(env, f, "subscribe", Number(env.SUBSCRIBE_DAILY_CAP || 200)))) return json({ busy: true }, 429, origin);
       if (!(await saveSubscriber(env, f, email, source))) return json({ error: "nowhere to save it" }, 503, origin);
+      await notify(env, f, "New email signup", [["Email", email], ["Signed up on", source]]);
       return json({ ok: true, message: "Thanks, you're on the list." }, 200, origin);
     }
 
@@ -332,13 +398,14 @@ export async function handle(req: Request, env: Env, f: Fetch = fetch): Promise<
         });
         saved = r.ok;
       }
-      let told = false;
-      if (env.OWNER_EMAIL) {
-        told = await sendEmail(env, f, env.OWNER_EMAIL, `Free check request: ${ask.business}`,
-          [`Name: ${ask.name}`, `Business: ${ask.business}`, `Reach by: ${ask.reach}, ${ask.contact}`,
-            `Help with first: ${ask.help || "not given"}`, `Note: ${ask.note || "none"}`,
-            `OK to write it up: ${ask.writeup ? "yes, no name unless they say so" : "no"}`].join("\n"));
-      }
+      const told = await notify(env, f, `Free check request: ${ask.business}`, [
+        ["Name", ask.name],
+        ["Business", ask.business],
+        ["Reach by", `${ask.reach}, ${ask.contact}`],
+        ["Help with first", ask.help],
+        ["Note", ask.note],
+        ["OK to write it up", ask.writeup ? "yes, no name unless they say so" : "no"],
+      ]);
       if (!saved && !told) return json({ error: "nowhere to send it" }, 503, origin);
       return json({ ok: true }, 200, origin);
     }

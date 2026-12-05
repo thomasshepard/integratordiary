@@ -27,9 +27,10 @@
   var report = document.getElementById("report");
   var status = document.getElementById("check-status");
 
-  if (on) {
-    form.hidden = false;
-    off.hidden = true;
+  // The form shows by default. With nowhere to send answers, swap it for a short note.
+  if (!on) {
+    form.hidden = true;
+    off.hidden = false;
   }
   if (demo) document.getElementById("demo-note").hidden = false;
 
@@ -194,11 +195,9 @@
     tools.appendChild(again);
     report.appendChild(tools);
 
-    if (email) {
-      report.appendChild(el("p", { "class": "fine" }, data.emailed
-        ? "A copy is on its way to " + email + "."
-        : "Emailed copies aren't switched on yet, so use Print or save to keep this one."));
-    }
+    report.appendChild(el("p", { "class": "fine" }, email && data.emailed
+      ? "A copy is on its way to " + email + "."
+      : "To keep this report, use Print or save it as a PDF."));
     report.appendChild(el("p", { "class": "fine" }, "Written by AI from your answers. It can be wrong, so check anything before you spend money on it."));
 
     form.hidden = true;

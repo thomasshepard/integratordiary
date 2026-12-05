@@ -5,10 +5,10 @@ GitHub Pages skips folders that start with `_`, so nothing in here goes on the s
 The site is plain files, so it can't call an AI or send email by itself. This one small function does both jobs:
 
 - `POST .../diary/ai-check` takes the 8 answers, asks an AI for the report, and sends it back. If the visitor gave an email, it sends them a copy, and adds them to the list only if they ticked the box.
-- `POST .../diary/subscribe` takes an email from the signup boxes and saves it to `diary_subscribers` in your own database. No email is sent.
-- `POST .../diary/ask` takes the free check form, saves it in a table, and emails you.
+- `POST .../diary/subscribe` takes an email from the signup boxes and saves it to `diary_subscribers` in your own database.
+- `POST .../diary/ask` takes the free check form and saves it in a table.
 
-Nothing here is switched on yet. Every outside service is optional, so you can plug one in later without changing the site.
+Each of the three also emails you an alert with what the person sent (see Alerts below). Every outside service is optional, so you can plug one in later without changing the site.
 
 ## Setup (about 20 minutes, on your Supabase account)
 
@@ -30,12 +30,22 @@ Nothing here is switched on yet. Every outside service is optional, so you can p
 | `SUBSCRIBE_DAILY_CAP` | Signups per day, all visitors together. Default 200. | No |
 | `SUBSCRIBE_PER_VISITOR` | Signups per visitor per day. Default 5. The visitor is a one-way hash of the IP address and the day, so no IP is stored. | No |
 | `ALLOWED_ORIGIN` | Defaults to `https://integratordiary.com`. | No |
-| `OWNER_EMAIL` | Where free check requests get emailed. | No (requests are saved in `diary_asks` either way) |
-| `EMAIL_SEND_PROVIDER` = `resend`, `RESEND_API_KEY`, `EMAIL_FROM` | Sends report copies and form alerts. | No |
+| `RESEND_API_KEY` | Resend key for the alert emails (free tier). | No. Without it, no alerts go out and nothing else changes. |
+| `NOTIFY_TO` | Where alerts go. Use the address your Resend account is signed up with. Commas for more than one. Set it as a secret, never in this repo, because the repo is public. | No. Without it, no alerts. |
+| `NOTIFY_FROM` | Who alerts come from. Defaults to `Integrator Diary <onboarding@resend.dev>`, which works with no domain set up, but only to your Resend account's own address. | No |
+| `EMAIL_SEND_PROVIDER` = `resend`, `EMAIL_FROM` | Sends AI check report copies to visitors. Needs your own domain verified in Resend first. | No |
 | `LIST_PROVIDER` = `buttondown` or `mailerlite`, plus its API key (`BUTTONDOWN_API_KEY` or `MAILERLITE_API_KEY`, `MAILERLITE_GROUP_ID`) | Adds AI check visitors who ticked the box. They're added unconfirmed so the service sends its own confirm email. Check that double opt-in is on in the service. | No |
 | `MAILING_ADDRESS` | Goes at the bottom of every email. A PO box works. | Yes, before any email goes out |
 
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set by Supabase on its own.
+
+## Alerts
+
+You get one email for each AI check (the 8 answers, their email if they gave one, and the report's picks or that it failed), each free check request (every field) and each new signup (the address and the page).
+
+- Everything a visitor typed is escaped in the email, and line breaks are taken out of the subject.
+- A failed or slow alert never breaks the visitor's request. It's logged and skipped, with an 8 second limit.
+- To turn alerts on: make a free Resend account, create an API key, then `supabase secrets set RESEND_API_KEY=re_... NOTIFY_TO=you@yourmail.com` and redeploy the function.
 
 ## Cost
 
@@ -43,7 +53,7 @@ Each report is one AI call of about 1,500 to 2,500 words in and out. Price it on
 
 ## Testing
 
-`handler.ts` has no Supabase or Deno parts, so it can be tested with fake services. With `?demo=1` on the AI check page, the site shows a sample report without calling anything.
+`handler.ts` has no Supabase or Deno parts, so it can be tested with fake services. Run `node --test _server/test/*.test.ts` from the repo root (Node 22.18 or newer). The tests fake the AI, Supabase and Resend, so nothing is sent. With `?demo=1` on the AI check page, the site shows a sample report without calling anything.
 
 ## The email list
 

@@ -138,7 +138,7 @@
     });
   });
 
-  // ---- Email signup boxes. With functionUrl set, addresses go to your own list (diary/subscribe).
+  // ---- Email signup boxes. The form shows by default. With functionUrl set, addresses go to your own list (diary/subscribe).
   // Otherwise, with emailFormAction set, they go to the email service's own form and its confirm step.
   document.querySelectorAll("[data-signup]").forEach(function (box) {
     var form = box.querySelector("form");
@@ -190,7 +190,12 @@
       });
       return;
     }
-    if (!cfg.emailFormAction) return;
+    if (!cfg.emailFormAction) {
+      // Nothing to send signups to: swap the form for a short note.
+      form.hidden = true;
+      if (off) off.hidden = false;
+      return;
+    }
     form.action = cfg.emailFormAction;
     form.method = "post";
     form.target = "_blank";
@@ -213,9 +218,10 @@
     var params = new URLSearchParams(location.search);
     if (params.get("business")) ask.elements.business.value = params.get("business").slice(0, 120);
     if (params.get("pick")) ask.elements.help.value = params.get("pick").slice(0, 300);
-    if (cfg.functionUrl) {
-      ask.hidden = false;
-      document.getElementById("ask-off").hidden = true;
+    // The form shows by default. With nowhere to send it, swap it for a short note.
+    if (!cfg.functionUrl) {
+      ask.hidden = true;
+      document.getElementById("ask-off").hidden = false;
     }
     var status = document.getElementById("ask-status");
     var contact = ask.elements.contact;

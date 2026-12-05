@@ -28,7 +28,7 @@ The site at https://integratordiary.com. Plain HTML and CSS, served by GitHub Pa
 - Colors live at the top of `assets/style.css`, once for light and once for dark. Dark mode follows the phone until a visitor taps the sun/moon button, then their pick is remembered on that device.
 - Headings use Fraunces, stored in `assets/fonts/` (free, SIL Open Font License). Body text uses the phone's own fonts. Nothing loads from Google.
 - Cover art for cards and posts is in `assets/covers.svg`: `cv-notes`, `cv-ai-checks`, `cv-builds`, `cv-maps`, `cv-tools`, plus the `logo`. They pick up the site colors in light and dark.
-- Anything in a yellow `ph` box is a placeholder for you to fill in. Search the site for `PLACEHOLDER` and `class="ph"` to find them all.
+- The round "TS" badge on the home and About pages stands in for a photo. To use a photo, follow the note next to it in the HTML.
 
 ## Process maps
 
@@ -38,7 +38,7 @@ PNG plus PDF in `images/maps/`. The image opens full size on tap, the PDF link s
 
 - `/` the AI check up top with an example report, then post cards with filters for AI checks, Builds, Maps and Notes, the email signup, builds and tools
 - `/builds/` what I've built, with process maps
-- `/ai-check/` the AI check. Shows Coming soon until `functionUrl` is set. Add `?demo=1` to see a sample report.
+- `/ai-check/` the AI check. The form shows by default, and a short "taking a break" note replaces it if `functionUrl` is blank. Add `?demo=1` to see a sample report.
 - `/tools/` AI tools I actually pay for, and what this site costs to run
 - `/ask/` the free check form, `/about/`, `/privacy/`
 - `sitemap.xml`, `robots.txt`
