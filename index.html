@@ -40,7 +40,7 @@
   <section>
     <div class="hero">
       <div class="hero-top">
-        <!-- PLACEHOLDER: your photo. Save a square photo as /images/thomas.jpg, then replace "TS" inside the span below with:
+        <!-- Optional photo: save a square photo as /images/thomas.jpg, then replace "TS" inside the span below with:
              <img src="/images/thomas.jpg" width="120" height="120" alt="Thomas Shepard">
              and delete aria-hidden="true" from the span. -->
         <span class="photo-slot" aria-hidden="true">TS</span>
@@ -55,7 +55,7 @@
       <ul class="proof" aria-label="About the AI check">
         <li>8 quick questions</li>
         <li>No signup</li>
-        <li>Your answers aren't kept</li>
+        <li>Nothing sold or shared</li>
       </ul>
     </div>
 
@@ -85,16 +85,14 @@
 
     <section class="stack" id="posts" aria-labelledby="posts-title">
       <div class="section-head row"><h2 id="posts-title">From the diary</h2><p class="fine">New posts most weeks.</p></div>
-      <!-- Start here strip. Turn it back on once there are 3 or more posts, picked by hand:
       <div class="starthere">
         <b>Start here</b>
         <ol>
           <li><a href="/posts/starting-the-diary/">Why I'm keeping this diary</a></li>
-          <li><a href="/posts/ai-check-on-my-lawn-business/">I ran the AI check on my own lawn business</a></li>
-          <li><a href="/posts/lawn-invoices-that-send-themselves/">Lawn invoices that send themselves</a></li>
+          <li><a href="/posts/ai-check-my-lawn-business/">I ran the AI check on my own lawn business</a></li>
+          <li><a href="/posts/mowed-to-paid/">From mowed to paid: how I bill for lawn care now</a></li>
         </ol>
       </div>
-      -->
       <div class="filters" role="group" aria-label="Filter posts" hidden>
         <button type="button" data-f="all" aria-pressed="true">All</button>
         <button type="button" data-f="ai-checks" aria-pressed="false">AI checks</button>
@@ -117,6 +115,33 @@
           </div>
         </li>
         -->
+        <li class="card" data-cat="ai-checks">
+          <svg class="cover cv-ai-checks" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-ai-checks"/></svg>
+          <div class="card-body">
+            <div class="meta"><span class="cat">AI checks</span><time datetime="2026-12-05">Dec 5, 2026</time><span>· 4 min read</span></div>
+            <h3><a href="/posts/ai-check-my-lawn-business/">I ran the AI check on my own lawn business</a></h3>
+            <p class="takeaway"><b>Takeaway:</b> An AI only knows what you tell it. Read its report like advice from someone who&#x27;s never seen your truck.</p>
+            <span class="more" aria-hidden="true">Read it, plus a free prompt &rarr;</span>
+          </div>
+        </li>
+        <li class="card" data-cat="builds maps">
+          <svg class="cover cv-builds" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-builds"/></svg>
+          <div class="card-body">
+            <div class="meta"><span class="cat">Builds</span><span class="cat">Maps</span><time datetime="2026-12-05">Dec 5, 2026</time><span>· 2 min read</span></div>
+            <h3><a href="/posts/mowed-to-paid/">From mowed to paid: how I bill for lawn care now</a></h3>
+            <p class="takeaway"><b>Takeaway:</b> Find the step where money gets stuck, usually between &quot;job done&quot; and &quot;invoice sent,&quot; and close that gap first.</p>
+            <span class="more" aria-hidden="true">Read it, plus a free map &rarr;</span>
+          </div>
+        </li>
+        <li class="card" data-cat="notes">
+          <svg class="cover cv-notes" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-notes"/></svg>
+          <div class="card-body">
+            <div class="meta"><span class="cat">Notes</span><time datetime="2026-12-05">Dec 5, 2026</time><span>· 1 min read</span></div>
+            <h3><a href="/posts/automations-i-turned-off/">The automations I turned off</a></h3>
+            <p class="takeaway"><b>Takeaway:</b> Before you automate something, ask what you&#x27;ll do with the result. If the answer is &quot;read it,&quot; skip it.</p>
+            <span class="more" aria-hidden="true">Read it, plus a free checklist &rarr;</span>
+          </div>
+        </li>
         <li class="card" data-cat="notes">
           <svg class="cover cv-notes" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/assets/covers.svg#cv-notes"/></svg>
           <div class="card-body">
@@ -138,14 +163,14 @@
         <li>A link to the full write-up: what I tried, what it cost, and what broke</li>
         <li>Nothing else. Unsubscribe anytime.</li>
       </ul>
-      <p class="signup-off fine">Email signup opens soon.</p>
-      <form hidden>
+      <p class="signup-off fine" hidden>Email signup isn't working right now. Please try again later.</p>
+      <form>
         <div class="row">
           <label class="sr" for="su-email">Your email</label>
           <input type="email" id="su-email" required autocomplete="email" placeholder="you@example.com">
           <button type="submit">Send me new posts</button>
         </div>
-        <p class="fine">You'll get an email to confirm first. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a></p>
+        <p class="fine">No spam. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a></p>
       </form>
       <p class="signup-done" hidden>Almost done. Check your email and tap the confirm link.</p>
     </div>

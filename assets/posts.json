@@ -1,9 +1,49 @@
 [
   {
+    "url": "/posts/ai-check-my-lawn-business/",
+    "title": "I ran the AI check on my own lawn business",
+    "date": "2026-12-05",
+    "cats": [
+      "ai-checks"
+    ],
+    "areas": [
+      "quotes",
+      "scheduling",
+      "invoicing"
+    ],
+    "blurb": "An AI only knows what you tell it. Read its report like advice from someone who's never seen your truck."
+  },
+  {
+    "url": "/posts/mowed-to-paid/",
+    "title": "From mowed to paid: how I bill for lawn care now",
+    "date": "2026-12-05",
+    "cats": [
+      "builds",
+      "maps"
+    ],
+    "areas": [
+      "invoicing",
+      "bookkeeping"
+    ],
+    "blurb": "Find the step where money gets stuck, usually between \"job done\" and \"invoice sent,\" and close that gap first."
+  },
+  {
+    "url": "/posts/automations-i-turned-off/",
+    "title": "The automations I turned off",
+    "date": "2026-12-05",
+    "cats": [
+      "notes"
+    ],
+    "areas": [],
+    "blurb": "Before you automate something, ask what you'll do with the result. If the answer is \"read it,\" skip it."
+  },
+  {
     "url": "/posts/starting-the-diary/",
     "title": "Why I'm keeping this diary",
     "date": "2026-12-04",
-    "cats": ["notes"],
+    "cats": [
+      "notes"
+    ],
     "areas": [],
     "blurb": "What this Diary is, and the four kinds of posts."
   }
