@@ -43,7 +43,13 @@ Each of the three also emails you an alert with what the person sent (see Alerts
 
 ## Alerts
 
-You get one email for each AI check (the 8 answers, their email if they gave one, and the report's picks or that it failed), each free check request (every field) and each new signup (the address and the page).
+You get one email for each AI check, each free check request and each new signup. Each one is laid out to read on a phone, in light or dark mode, with a plain-text copy, and times in Cookeville time (`alerts.ts` builds them):
+
+- **New subscriber: their address.** Which page they signed up from (by name, with the link), when, and how many addresses are on the list now.
+- **AI check: the business (their email).** What the report told them (where they stand, the 3 picks with time back and cost, the one thing for this week), then their answers in the words the form showed them. The subject starts "AI check failed" when the AI call failed.
+- **Free check request: name, business.** A Call, Text or Email button for how they asked to be reached, then what they want help with, their note, and whether you can write it up.
+
+When the person gave an email, hit Reply and it goes to them (the alert sets Reply-To).
 
 - Everything a visitor typed is escaped in the email, and line breaks are taken out of the subject.
 - A failed or slow alert never breaks the visitor's request. It's logged and skipped, with an 8 second limit.
