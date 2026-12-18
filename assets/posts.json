@@ -1,5 +1,18 @@
 [
   {
+    "url": "/posts/paperwork-that-files-itself/",
+    "title": "Paperwork that files itself",
+    "date": "2026-12-18",
+    "cats": [
+      "builds"
+    ],
+    "areas": [
+      "paperwork",
+      "bookkeeping"
+    ],
+    "blurb": "Give every file a name you'd search for later. Type, vendor, date. AI can do that part for free."
+  },
+  {
     "url": "/posts/ai-check-my-lawn-business/",
     "title": "I ran the AI check on my own lawn business",
     "date": "2026-12-05",
