@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperwork that files itself | Integrator Diary</title>
+<meta name="description" content="How I scan about 80 pieces of paper a month and let AI name and file each one, what it cost, what broke, and a prompt you can copy to name your own receipts.">
+<link rel="canonical" href="https://integratordiary.com/posts/paperwork-that-files-itself/">
+<meta property="og:title" content="Paperwork that files itself | Integrator Diary">
+<meta property="og:description" content="How I scan about 80 pieces of paper a month and let AI name and file each one, what it cost, what broke, and a prompt you can copy to name your own receipts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://integratordiary.com/posts/paperwork-that-files-itself/">
+<meta property="og:site_name" content="Integrator Diary">
+<meta property="og:image" content="https://integratordiary.com/images/share-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF5EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("diary-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <nav class="main" aria-label="Main">
+      <a href="/" aria-current="page">Posts</a>
+      <a class="nav-cta" href="/ai-check/">AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section>
+    <a class="back" href="/">← All posts</a>
+    <article class="post">
+      <div class="meta"><span class="cat">Builds</span><time datetime="2026-12-18">Dec 18, 2026</time><span>· 3 min read</span></div>
+      <h1>Paperwork that files itself</h1>
+      <div class="short"><b>The short version</b><p>Give every file a name you'd search for later. Type, vendor, date. AI can do that part for free.</p></div>
+      <p>Running rentals, a lawn business and a few other things means paper. Receipts from the hardware store, letters from the county, insurance notices, invoices from vendors. About 80 pieces a month, and more than half of it is mail.</p>
+      <h2>How it used to go</h2>
+      <p>It piled up on my desk. Mail, receipts from the truck, notices I meant to deal with later. When I needed one at tax time, I'd dig through the stack and lose an hour. When I finally started this in February, I scanned 75 pieces in one day just to clear the desk.</p>
+      <h2>What I built</h2>
+      <p>Now I scan it and AI does the rest. I scan each page into a folder in Google Drive, and AI reads the page, figures out what it is, and gives it a name I can search later, like Receipt - Lowe's - Dec 15, 2026. Type, vendor, date. Then it files it in the Documents section of Shep Portal, the app I built to run my businesses, under the right business.</p>
+      <p>The point isn't the scanning. It's that I can find any receipt in a few seconds when I need it: at tax time, when a tenant disputes a charge, or when a supplier asks which order I mean.</p>
+      <h2>What it cost</h2>
+      <p>Nothing beyond tools I already pay for. The first version took about a week of evenings.</p>
+      <h2>What broke</h2>
+      <p>Some scans got stuck halfway and never got read, and I wouldn't know until I went looking for one. Now an automation checks for stuck scans and runs them again on its own.</p>
+      <aside class="takehome">
+        <h2>Use this yourself</h2>
+        <p>You don't need my app. Take a photo of one receipt, paste it into ChatGPT, Claude or Gemini with the prompt below, and use the name it gives you when you save the file. Do that for a week and your folder starts sorting itself.</p>
+        <pre data-copy="prompt">Read this receipt or letter and give me back four things:
+1. A file name in this pattern: YYYY-MM-DD vendor amount (example: 2026-12-03 Lowes 41.18)
+2. Which business it belongs to, picked from this list: [your businesses, like Rentals, Lawn care, Personal]
+3. What kind it is: receipt, bill, letter, tax form or other
+4. Anything I need to act on, like a due date, with the date
+
+If you can't read a part, say so. Don't guess at numbers.</pre>
+      </aside>
+      <p class="askbox">Want a hand setting this up for your business? It's free. <a href="/ask/">Ask for a free check</a></p>
+      <div class="related" data-related="builds" hidden>
+        <b>More like this</b>
+        <ul></ul>
+      </div>
+      <p class="endbox"><a href="/ai-check/">Try the AI check</a> <a href="#signup">Get new posts by email</a> <a href="/ask/">Ask for a free check</a></p>
+    </article>
+    <div class="signup" id="signup" data-signup>
+  <b>Get the free take-home from each post</b>
+  <p>One short email when a new post goes up. Here's what's in it:</p>
+  <ul class="gets">
+    <li>The one useful thing from the post, usually a prompt or checklist you can copy</li>
+    <li>A link to the full write-up: what I tried, what it cost, and what broke</li>
+    <li>Nothing else. Unsubscribe anytime.</li>
+  </ul>
+  <p class="signup-off fine" hidden>Email signup isn't working right now. Please try again later.</p>
+  <form>
+    <div class="row">
+      <label class="sr" for="su-email">Your email</label>
+      <input type="email" id="su-email" required autocomplete="email" placeholder="you@example.com">
+      <button type="submit">Send me new posts</button>
+    </div>
+    <p class="fine">No spam. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a></p>
+  </form>
+  <p class="signup-done" hidden>Almost done. Check your email and tap the confirm link.</p>
+</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+      <p>Notes from running small businesses in Cookeville, Tennessee. What I tried, what it cost, and what broke.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Posts</a>
+      <a href="/ai-check/">Free AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools I pay for</a>
+      <a href="/about/">About</a>
+      <a href="/ask/">Ask for a free check</a>
+      <a href="/#signup">New posts by email</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="foot-fine">No cookies, no ads. Made in Cookeville, Tennessee.<!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></p>
+  </div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
