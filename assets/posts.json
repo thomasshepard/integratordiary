@@ -13,6 +13,21 @@
     "blurb": "Give every file a name you'd search for later. Type, vendor, date. AI can do that part for free."
   },
   {
+    "url": "/posts/gas-station-to-fixed-heater/",
+    "title": "From a heads-up at the gas station to a fixed heater",
+    "date": "2026-12-12",
+    "cats": [
+      "builds",
+      "maps"
+    ],
+    "areas": [
+      "calls",
+      "scheduling",
+      "bookkeeping"
+    ],
+    "blurb": "Don't close a repair when the vendor says done. Close it when the tenant says fixed."
+  },
+  {
     "url": "/posts/ai-check-my-lawn-business/",
     "title": "I ran the AI check on my own lawn business",
     "date": "2026-12-05",
