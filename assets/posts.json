@@ -1,5 +1,18 @@
 [
   {
+    "url": "/posts/why-i-built-my-own-crm/",
+    "title": "Why I built my own CRM for buying houses",
+    "date": "2026-12-22",
+    "cats": [
+      "builds"
+    ],
+    "areas": [
+      "followup",
+      "calls"
+    ],
+    "blurb": "Write your stages on paper before you build or buy anything. If you can’t name them, software won’t fix it."
+  },
+  {
     "url": "/posts/paperwork-that-files-itself/",
     "title": "Paperwork that files itself",
     "date": "2026-12-18",

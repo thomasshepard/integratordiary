@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I built my own CRM for buying houses | Integrator Diary</title>
+<meta name="description" content="A small house buying business in Cookeville built its own lead tracker instead of paying for one. What it took, what it cost, and what I’d tell another owner first.">
+<link rel="canonical" href="https://integratordiary.com/posts/why-i-built-my-own-crm/">
+<meta property="og:title" content="Why I built my own CRM for buying houses | Integrator Diary">
+<meta property="og:description" content="A small house buying business in Cookeville built its own lead tracker instead of paying for one. What it took, what it cost, and what I’d tell another owner first.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://integratordiary.com/posts/why-i-built-my-own-crm/">
+<meta property="og:site_name" content="Integrator Diary">
+<meta property="og:image" content="https://integratordiary.com/images/share-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF5EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("diary-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <nav class="main" aria-label="Main">
+      <a href="/" aria-current="page">Posts</a>
+      <a class="nav-cta" href="/ai-check/">AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section>
+    <a class="back" href="/">← All posts</a>
+    <article class="post">
+      <div class="meta"><span class="cat">Builds</span><time datetime="2026-12-22">Dec 22, 2026</time><span>· 2 min read</span></div>
+      <h1>Why I built my own CRM for buying houses</h1>
+      <div class="short"><b>The short version</b><p>Write your stages on paper before you build or buy anything. If you can’t name them, software won’t fix it.</p></div>
+      <p>One of my businesses buys houses from people who need to sell. My partner and I run it as Upper Cumberland Home Buyers. Leads come in from Facebook ads and phone calls, and most of them need follow up for weeks or months before anything happens.</p>
+      <p>The CRMs built for this kind of work wanted $100 to $300 a month, and they were built for big teams with features I’d never touch. So I built my own.</p>
+      <h2>What I built</h2>
+      <p>A small web app with its own address. Supabase holds the data and React draws the screens. I built it with Claude Code over a few evenings, talking through each piece and testing it on my phone as I went.</p>
+      <ul>
+        <li><b>A board with a column for each stage.</b> I drag a lead from one column to the next as it moves along.</li>
+        <li><b>It works on my phone.</b> I’m almost never at a desk, so this mattered more than anything.</li>
+        <li><b>It updates live.</b> When my partner moves a lead, I see it without refreshing.</li>
+        <li><b>Each person only sees what they should.</b> That’s set in the database, not just hidden on the screen.</li>
+        <li><b>An AI can use it.</b> I can ask Claude to find a lead, log a call, move a lead to the next stage, or list who needs a follow up today.</li>
+      </ul>
+      <h2>What it cost</h2>
+      <p>Money: close to nothing, since it runs on free plans. Time: about 20 hours for the first working version.</p>
+      <h2>What broke</h2>
+      <p>Getting the permissions right. The first version hid leads from my partner because the database rules were too tight. I fixed them one at a time until each of us saw the right leads.</p>
+      <p>And the honest part: I don’t use it much right now. Most of my deals come from other places lately, so the board sits quieter than it should. Building the thing was the easy part. Using it every day is the hard part, and no software fixes that.</p>
+      <h2>What I’d tell another owner</h2>
+      <p>Before you build one or buy one, write your stages down on paper. New lead, talked to them, made an offer, and so on. If you can’t name the stages and the one follow up you never skip, a CRM won’t help yet. If you can, a simple one you’ll actually open beats a fancy one you won’t.</p>
+      <aside class="takehome">
+        <h2>Take this with you</h2>
+        <p>Paste this into ChatGPT, Claude or Gemini. The free version is fine.</p>
+        <pre data-copy="prompt">I run a [type of business]. Here’s how a new customer goes from first contact to paid: [a few sentences in your own words]. List the stages a lead moves through, what I need to know at each stage, and the one follow up I should never skip. Keep it to one page in plain words. Don’t recommend any software.</pre>
+      </aside>
+      <p class="askbox">Want a hand setting this up for your business? It's free. <a href="/ask/">Ask for a free check</a></p>
+      <div class="related" data-related="builds" hidden>
+        <b>More like this</b>
+        <ul></ul>
+      </div>
+      <p class="endbox"><a href="/ai-check/">Try the AI check</a> <a href="#signup">Get new posts by email</a> <a href="/ask/">Ask for a free check</a></p>
+    </article>
+    <div class="signup" id="signup" data-signup>
+  <b>Get the free take-home from each post</b>
+  <p>One short email when a new post goes up. Here's what's in it:</p>
+  <ul class="gets">
+    <li>The one useful thing from the post, usually a prompt or checklist you can copy</li>
+    <li>A link to the full write-up: what I tried, what it cost, and what broke</li>
+    <li>Nothing else. Unsubscribe anytime.</li>
+  </ul>
+  <p class="signup-off fine" hidden>Email signup isn't working right now. Please try again later.</p>
+  <form>
+    <div class="row">
+      <label class="sr" for="su-email">Your email</label>
+      <input type="email" id="su-email" required autocomplete="email" placeholder="you@example.com">
+      <button type="submit">Send me new posts</button>
+    </div>
+    <p class="fine">No spam. Every email has an unsubscribe link. <a href="/privacy/">Privacy</a></p>
+  </form>
+  <p class="signup-done" hidden>Almost done. Check your email and tap the confirm link.</p>
+</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="/assets/covers.svg#logo"/></svg>Integrator Diary</a>
+      <p>Notes from running small businesses in Cookeville, Tennessee. What I tried, what it cost, and what broke.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Posts</a>
+      <a href="/ai-check/">Free AI check</a>
+      <a href="/builds/">Builds</a>
+      <a href="/tools/">Tools I pay for</a>
+      <a href="/about/">About</a>
+      <a href="/ask/">Ask for a free check</a>
+      <a href="/#signup">New posts by email</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="foot-fine">No cookies, no ads. Made in Cookeville, Tennessee.<!-- Add an email address here once you pick one, like: · <a href="mailto:YOU@integratordiary.com">YOU@integratordiary.com</a> --></p>
+  </div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
