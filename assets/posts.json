@@ -1,5 +1,17 @@
 [
   {
+    "url": "/posts/the-deal-finder-i-forgot-to-look-at/",
+    "title": "The deal finder I forgot to look at",
+    "date": "2026-12-30",
+    "cats": [
+      "builds"
+    ],
+    "areas": [
+      "followup"
+    ],
+    "blurb": "Before you automate anything, decide where the answer lands. Put it somewhere you already look every day."
+  },
+  {
     "url": "/posts/why-i-built-my-own-crm/",
     "title": "Why I built my own CRM for buying houses",
     "date": "2026-12-22",
